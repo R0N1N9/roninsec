@@ -315,6 +315,13 @@ a.act:hover { color: var(--c); border-color: var(--c); }
 .net-links { list-style: none; margin: var(--s0) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; color: var(--ink-2); }
 .net-links a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
 .net-links a:hover { color: var(--red); border-color: var(--red); }
+.proj .proj-shot { grid-column: 1 / -1; display: block; width: calc(100% + 2.1rem); max-width: none; margin: -1rem -1.05rem .35rem; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--rule); border-radius: 3px 3px 0 0; background: var(--rule); }
+.proj:has(.proj-shot) { grid-template-rows: auto auto 1fr auto; }
+.proj.suite:has(.proj-shot) { grid-template-rows: none; }
+.tools.one .proj .proj-shot { aspect-ratio: 21 / 8; }
+@media (max-width: 900px) { .tools.one .proj .proj-shot { aspect-ratio: 16 / 10; } }
+.proj.is-private .proj-shot { border-bottom-style: dashed; }
+.sub-projects .sp-shot { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; border: 1px solid var(--rule); border-radius: 3px; margin-bottom: .35rem; background: var(--rule); }
 .sub-projects { display: grid; gap: .5rem; margin-top: .4rem; padding-top: .9rem; border-top: 1px dashed var(--rule); }
 .sub-projects > .mono { color: var(--ink-2); }
 .sub-projects ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
@@ -527,7 +534,7 @@ footer .mono { color: var(--ink-2); }
           </ul>
           </div>
           <div class="tools one" aria-label="Inner Terrain tools">
-            <div class="proj suite"><span class="pn">Monogatari <span class="jp" lang="ja">物語</span></span><span class="pk">2 apps · private</span><p>A suite of private, trauma-informed apps for re-knowing yourself by documenting your life and reading it back. Stored on your own devices and encrypted, with no accounts and no streaks.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/monogatari.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Sutōri timeline: a year heading, a chapter called The House on Alder Street, and three photos from that time."><span class="pn">Monogatari <span class="jp" lang="ja">物語</span></span><span class="pk">2 apps · private</span><p>A suite of private, trauma-informed apps for re-knowing yourself by documenting your life and reading it back. Stored on your own devices and encrypted, with no accounts and no streaks.</p>
               <ul class="editions">
                 <li><span class="en">Sut&#333;ri <span class="jp" lang="ja">ストーリー</span></span><span class="ek">Desktop &amp; web</span><a class="act" href="https://github.com/R0N1N9/sutori" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><span class="ed">Interactive stories and timelines of your life: write chapters beside your own photos, placed by the day each was taken.</span></li>
                 <li><span class="en">Haiku <span class="jp" lang="ja">俳句</span></span><span class="ek">Android</span><span class="act muted">Private · link coming</span><span class="ed">The short form: a 30-second check-in, a three-line reflection and a safety plan in your pocket, flowing into Sut&#333;ri's timeline.</span></li>
@@ -551,14 +558,14 @@ footer .mono { color: var(--ink-2); }
           </ul>
           </div>
           <div class="tools two" aria-label="Field Craft tools">
-            <div class="proj suite"><span class="pn">Vigilance Suite</span><span class="pk">3 apps · 1 team</span><p>A neighborhood situational-awareness console: live aircraft and drones, weather, crime and local incidents for the area you watch. All three apps join the same encrypted team.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/vigilance.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Vigilance console: a dark map with a layer list for aircraft, drones, weather, incidents and cameras."><span class="pn">Vigilance Suite</span><span class="pk">3 apps · 1 team</span><p>A neighborhood situational-awareness console: live aircraft and drones, weather, crime and local incidents for the area you watch. All three apps join the same encrypted team.</p>
               <ul class="editions">
                 <li><span class="en">Vigilance</span><span class="ek">Desktop</span><a class="act" href="https://github.com/R0N1N9/vigilance" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
                 <li><span class="en">Vigilante</span><span class="ek">Web &amp; phone</span><a class="act primary" href="https://r0n1n9.github.io/vigilante/" target="_blank" rel="noopener">Open <span aria-hidden="true">↗</span></a></li>
                 <li><span class="en">Vigil</span><span class="ek">Android</span><span class="act muted">Private · link coming</span></li>
               </ul>
             </div>
-            <div class="proj suite"><span class="pn">ISRStudio</span><span class="pk">Drone ISR · offline</span><p>Turns a card of drone photos into something you can act on. Runs on a laptop with no internet, and never writes to the SD card.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/isrstudio-sar.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="ISRStudio SAR: a terrain map with a probability area for where a missing person could be now, and ranked search segments."><span class="pn">ISRStudio</span><span class="pk">Drone ISR · offline</span><p>Turns a card of drone photos into something you can act on. Runs on a laptop with no internet, and never writes to the SD card.</p>
               <ul class="editions">
                 <li><span class="en">SAR</span><span class="ek">Find people</span><span class="ed">Scans every photo, ranks and maps the hits, and exports a search report and GPX/KML for ground teams.</span></li>
                 <li><span class="en">Survey</span><span class="ek">Assess a site</span><span class="ed">Sightlines, blind spots, camera placement, access points and perimeter, as a client report.</span></li>
@@ -583,15 +590,15 @@ footer .mono { color: var(--ink-2); }
           </ul>
           </div>
           <div class="tools" aria-label="Digital OPSEC tools">
-            <div class="proj suite"><span class="pn">Daisho Suite <span class="jp" lang="ja">大小</span></span><span class="pk">3 editions</span><p>One security suite carried three ways: threat intel, defense, assessment and personal OPSEC on the web, the desktop and Android.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/daisho.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Wakizashi web app: the Yumi home screen with modules for extraction, pivoting, triage, toolkit and rules."><span class="pn">Daisho Suite <span class="jp" lang="ja">大小</span></span><span class="pk">3 editions</span><p>One security suite carried three ways: threat intel, defense, assessment and personal OPSEC on the web, the desktop and Android.</p>
               <ul class="editions">
                 <li><span class="en">Katana <span class="jp" lang="ja">刀</span></span><span class="ek">Desktop</span><span class="act muted">Private · link coming</span></li>
                 <li><span class="en">Wakizashi <span class="jp" lang="ja">脇差</span></span><span class="ek">Web</span><a class="act primary" href="https://r0n1n9.github.io/wakizashi/" target="_blank" rel="noopener">Open <span aria-hidden="true">↗</span></a></li>
                 <li><span class="en">Tant&#333; <span class="jp" lang="ja">短刀</span></span><span class="ek">Android</span><span class="act muted">Link coming</span></li>
               </ul>
             </div>
-            <div class="proj is-private"><span class="pn">Karambit</span><span class="pk">Testing suite</span><p>A mobile penetration testing suite for phones and mobile apps, for systems you own or are authorized to test.</p><div class="acts"><span class="act muted">In development</span></div></div>
-            <div class="proj"><span class="pn">NetWatch</span><span class="pk">Experimental</span><p>An experimental playground for advanced security features. It watches your local network, flags intrusions, maps who your devices talk to and senses movement in a room from Wi-Fi signals.</p><div class="acts"><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
+            <div class="proj is-private"><div class="post-cover proj-shot" aria-hidden="true"></div><span class="pn">Karambit</span><span class="pk">Testing suite</span><p>A mobile penetration testing suite for phones and mobile apps, for systems you own or are authorized to test.</p><div class="acts"><span class="act muted">In development</span></div></div>
+            <div class="proj"><img class="proj-shot" src="images/projects/netwatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="NetWatch Sonar: a 3D red wireframe of a room with Wi-Fi nodes and a motion zone, beside a list of sensing nodes."><span class="pn">NetWatch</span><span class="pk">Experimental</span><p>An experimental playground for advanced security features. It watches your local network, flags intrusions, maps who your devices talk to and senses movement in a room from Wi-Fi signals.</p><div class="acts"><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
           </div>
         </article>
       </div>
@@ -776,8 +783,8 @@ footer .mono { color: var(--ink-2); }
           <div class="sub-projects">
             <p class="mono">Projects</p>
             <ul>
-              <li><b>IntelScraperStudio</b><span>A studio app that imports and backs up camera and drone footage, scores every clip and learns your music library.</span><a href="https://github.com/R0N1N9/intelscraperstudio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
-              <li><b>ISRStudio</b><span>Offline drone tools for search and rescue and photography: finds people and gear in aerial photos, plans SAR search patterns as Mavic 3 missions, and picks and edits your best shots.</span><a href="https://github.com/R0N1N9/isrstudio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+              <li><img class="sp-shot" src="images/projects/intelscraperstudio.jpg" width="720" height="450" loading="lazy" decoding="async" alt="IntelScraperStudio: reviewing drone clips from a shoot, each with a score."><b>IntelScraperStudio</b><span>A studio app that imports and backs up camera and drone footage, scores every clip and learns your music library.</span><a href="https://github.com/R0N1N9/intelscraperstudio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+              <li><img class="sp-shot" src="images/projects/isrstudio-gallery.jpg" width="720" height="450" loading="lazy" decoding="async" alt="ISRStudio gallery: a grid of the best aerial shots picked from a flight."><b>ISRStudio</b><span>Offline drone tools for search and rescue and photography: finds people and gear in aerial photos, plans SAR search patterns as Mavic 3 missions, and picks and edits your best shots.</span><a href="https://github.com/R0N1N9/isrstudio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </article>
@@ -790,7 +797,7 @@ footer .mono { color: var(--ink-2); }
           <div class="sub-projects">
             <p class="mono">Projects</p>
             <ul>
-              <li><b>Sway</b><span>Find Bachata, Kizomba, Salsa, Zouk and fusion socials, classes and festivals wherever you are. In development.</span><a href="https://r0n1n9.github.io/roninrhythm/#sway" target="_blank" rel="noopener">Learn more <span aria-hidden="true">↗</span></a></li>
+              <li><img class="sp-shot" src="images/projects/sway.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Sway: dance socials near Denver on the traveler's dates, with an itinerary to Atlanta."><b>Sway</b><span>Find Bachata, Kizomba, Salsa, Zouk and fusion socials, classes and festivals wherever you are. In development.</span><a href="https://r0n1n9.github.io/roninrhythm/#sway" target="_blank" rel="noopener">Learn more <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </article>
@@ -803,7 +810,7 @@ footer .mono { color: var(--ink-2); }
           <div class="sub-projects">
             <p class="mono">Projects</p>
             <ul>
-              <li><b>PSSD Atlas</b><span>A living evidence map of PSSD research: every indexed paper, preprint and trial, plus drug-safety signals from FDA reports.</span><a href="https://claude.ai/artifact/EN98KYUks86xpNexsLm2dq" target="_blank" rel="noopener">Open the web app <span aria-hidden="true">↗</span></a></li>
+              <li><img class="sp-shot" src="images/projects/pssd-atlas.jpg" width="720" height="450" loading="lazy" decoding="async" alt="PSSD Atlas: headline counts of papers, trials and drug-safety signals, with links to each section."><b>PSSD Atlas</b><span>A living evidence map of PSSD research: every indexed paper, preprint and trial, plus drug-safety signals from FDA reports.</span><a href="https://claude.ai/artifact/EN98KYUks86xpNexsLm2dq" target="_blank" rel="noopener">Open the web app <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </article>

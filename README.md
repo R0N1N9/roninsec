@@ -67,6 +67,7 @@ Worlds built around the same three timelines. Everything runs in the browser.
 - Email: roninsec42@proton.me
 - Instagram: [@roninsec](https://www.instagram.com/roninsec/)
 - YouTube: [@R0N1N_42](https://www.youtube.com/@R0N1N_42)
+- LinkedIn: [JR Gumarin](https://www.linkedin.com/in/jr-gumarin-1b3b68176)
 - X: [@R0N1N99](https://x.com/R0N1N99)
 
 ## Repo structure

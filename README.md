@@ -48,6 +48,15 @@ Sibling brands that carry the RoninSec approach into specific passions. Each has
 | [RoninRhythm](https://github.com/R0N1N9/roninrhythm) | Dance instruction, DJ & music production | https://r0n1n9.github.io/roninrhythm/ | [Sway](https://r0n1n9.github.io/roninrhythm/#sway): find partner-dance socials, classes and festivals anywhere (in development) |
 | [RoninRxISK](https://github.com/R0N1N9/roninrxisk) | Psych med harm & PSSD research | https://r0n1n9.github.io/roninrxisk/ | [PSSD Atlas](https://claude.ai/artifact/EN98KYUks86xpNexsLm2dq) (web app): a living evidence map of PSSD research and drug-safety signals |
 
+## Games & experiences
+
+Worlds built around the same three timelines. Everything runs in the browser.
+
+| Game | What it is | Links |
+|---|---|---|
+| [**Three Breaths**](https://github.com/R0N1N9/threebreaths) 三つの息 | Inner Terrain. A calm haiku game: sit beside Ren in a painted place, choose what to look at, and build a haiku line by line to generative koto and flute music | [Play](https://r0n1n9.github.io/threebreaths/) · [GitHub](https://github.com/R0N1N9/threebreaths) |
+| **NightWatch** | Digital OPSEC. An original near-future spec-ops IP: SENTINEL, the Batch Window and the human program that works inside it. Games: **Sniper Cell** (1v1 duel and co-op stealth), **NightWatch: Command** (RTS), **NightLens** (CTI and OSINT console), **Killhouse** (5v5 prototype) | [Play Sniper Cell](https://r0n1n9.github.io/snipercellnightwatch/) · IP bible, Command and NightLens: private repos |
+
 ## Screenshots
 
 ![The Pillars & Projects section, starting with Inner Terrain and its sutori, monogatari and haiku cards](docs/screenshots/pillars.png)
@@ -64,7 +73,7 @@ Sibling brands that carry the RoninSec approach into specific passions. Each has
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: hero, pillars & projects, journal, network, ethos, about, contact |
+| `index.html` | The whole site: hero, pillars & projects, journal, network, games, ethos, about, contact |
 | `images/` | Site photos, with location and camera metadata removed |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is, with no build step |
 | `docs/` | README assets: the logo (the site's favicon as an SVG file) and screenshots |

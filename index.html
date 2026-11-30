@@ -404,8 +404,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 form button { font: inherit; font-weight: 500; cursor: pointer; }
 .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s0); }
 .hint { font-size: .85rem; color: var(--ink-2); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form-status { font-size: .92rem; color: var(--ink-2); min-height: 1.4em; }
 .form-status.err { color: var(--red); }
+.form-status.ok { color: var(--ink); }
+.form-status a { color: inherit; }
 
 /* Footer */
 footer { border-top: 1px solid var(--rule); background: var(--paper-2); }
@@ -943,6 +946,7 @@ footer .mono { color: var(--ink-2); }
           <p class="direct">Or email directly: <span class="addr">roninsec42@proton.me</span></p>
         </div>
         <form id="contact-form" novalidate>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="row">
             <label class="field" for="cf-name"><span class="mono">Name</span><input id="cf-name" name="name" type="text" autocomplete="name" required></label>
             <label class="field" for="cf-email"><span class="mono">Your email</span><input id="cf-email" name="email" type="email" autocomplete="email" required></label>
@@ -959,8 +963,8 @@ footer .mono { color: var(--ink-2); }
           </label>
           <label class="field" for="cf-msg"><span class="mono">Message</span><textarea id="cf-msg" name="message" rows="6" required></textarea></label>
           <div class="submit-row">
-            <button class="btn solid" type="submit">Write email</button>
-            <p class="hint">Opens your email app with this message filled in.</p>
+            <button class="btn solid" type="submit" id="cf-send">Send message</button>
+            <p class="hint">Goes straight to my inbox. Or email <a href="mailto:roninsec42@proton.me">roninsec42@proton.me</a>.</p>
           </div>
           <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
         </form>
@@ -1058,11 +1062,26 @@ footer .mono { color: var(--ink-2); }
       return;
     }
     const v = id => document.getElementById(id).value.trim();
+    if (form.querySelector('.hp').checked) return;
     const subject = `[RoninSec] ${v('cf-topic')}: ${v('cf-name')}`;
     const body = `${v('cf-msg')}\n\n${v('cf-name')}\n${v('cf-email')}`;
-    window.location.href = `mailto:roninsec42@proton.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.className = 'form-status';
-    status.textContent = "Your email app should open with the message ready to send. If it doesn't, email roninsec42@proton.me directly.";
+    const mailto = `mailto:roninsec42@proton.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const btn = document.getElementById('cf-send');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    status.className = 'form-status'; status.textContent = '';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ access_key: '287f165f-3f06-4655-a40e-93bfc927a20f', subject, from_name: 'RoninSec website', name: v('cf-name'), email: v('cf-email'), replyto: v('cf-email'), topic: v('cf-topic'), message: v('cf-msg') })
+    }).then(r => r.json().then(d => ({ ok: r.ok && d.success, d }))).then(({ ok }) => {
+      if (!ok) throw new Error('send failed');
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = "Message sent. Thank you, I'll get back to you soon.";
+    }).catch(() => {
+      status.className = 'form-status err';
+      status.innerHTML = 'That didn\'t go through. <a href="' + mailto.replace(/"/g, '&quot;') + '">Open it in your email app instead</a>, or email roninsec42@proton.me.';
+    }).finally(() => { btn.disabled = false; btn.textContent = 'Send message'; });
   });
   form.addEventListener('input', (e) => { const f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
 })();

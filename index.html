@@ -188,6 +188,9 @@ nav a:hover { color: var(--ink); }
 /* Sections */
 section { border-top: 1px solid var(--rule); }
 section > .wrap { padding-block: var(--s4); display: grid; gap: var(--s3); }
+section.joined { border-top: 0; }
+section.joined > .wrap { padding-top: 0; }
+#ethos, #games { position: absolute; }
 .sec-head { display: grid; gap: .6rem; max-width: 46rem; }
 .sec-head .mono { color: var(--brass); }
 .sec-head h2 .h2-sub { display: block; color: var(--red); }
@@ -468,8 +471,7 @@ footer .mono { color: var(--ink-2); }
         <li><a href="#pillars">Pillars &amp; Projects</a></li>
         <li><a href="#journal">Journal</a></li>
         <li><a href="#network">Network</a></li>
-        <li><a href="#games">Games</a></li>
-        <li><a href="#ethos">Ethos</a></li>
+        <li><a href="#experiences">Experiences</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#radio">Radio</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -847,7 +849,8 @@ footer .mono { color: var(--ink-2); }
     </div>
   </section>
 
-  <section id="games">
+  <section id="experiences">
+    <span id="games"></span>
     <div class="wrap">
       <div class="sec-head">
         <p class="mono">Game &amp; experience development</p>
@@ -899,7 +902,8 @@ footer .mono { color: var(--ink-2); }
     </div>
   </section>
 
-  <section id="ethos">
+  <section id="about" class="about-ethos">
+    <span id="ethos"></span>
     <div class="wrap">
       <div class="ethos">
         <div class="ethos-side">
@@ -923,7 +927,7 @@ footer .mono { color: var(--ink-2); }
     </div>
   </section>
 
-  <section id="about">
+  <section id="about-me" class="joined" aria-label="About me">
     <div class="wrap">
       <div class="about-grid">
         <div class="sec-head">

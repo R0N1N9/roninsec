@@ -7,6 +7,8 @@
 <meta name="description" content="RoninSec: security for the digital, physical, and spiritual wanderer. Inner Terrain, Field Craft and Digital OPSEC.">
 <meta name="theme-color" content="#121412">
 <script>try { if (localStorage.getItem('roninsec-mode') === 'light') document.documentElement.setAttribute('data-mode', 'light'); } catch (e) {}</script>
+<script>/* Intro: play once per visit, never when the visitor prefers reduced motion. */
+try { if (!sessionStorage.getItem('roninsec-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch (e) {}</script>
 <meta property="og:title" content="RoninSec">
 <meta property="og:description" content="Security for the digital, physical, and spiritual wanderer. Inner Terrain, Field Craft and Digital OPSEC.">
 <meta property="og:type" content="website">
@@ -453,8 +455,138 @@ footer .mono { color: var(--ink-2); }
 :root[data-mode="light"] .mode-btn .i-moon { display: block; }
 @media (max-width: 420px) { .brand-div { display: none; } .brand { gap: .5rem; } .top-right { gap: .5rem; } }
 </style>
+<style>
+/* Intro: the eye digitises in at the centre, scans, pings, then dissolves into the page. */
+#intro { display: none; }
+html.intro { overflow: hidden; }
+html.intro #intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: var(--paper); cursor: pointer; }
+#intro canvas { width: min(440px, 92vw); height: auto; display: block; }
+</style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><canvas width="880" height="1040"></canvas></div>
+<script>
+/* Intro animation, 4.2 seconds: digitise in (1.2 s), half turn as the scanner (1.2 s),
+   ping (0.8 s), digitise out while the page fades in (1.0 s). Click or press a key to skip. */
+(function () {
+  var root = document.documentElement, box = document.getElementById('intro');
+  if (!root.classList.contains('intro')) { box.remove(); return; }
+  function done() { root.classList.remove('intro'); box.remove(); }
+  try { sessionStorage.setItem('roninsec-intro', '1'); } catch (e) {}
+  var failsafe = setTimeout(done, 7000);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    try { start(); } catch (e) { clearTimeout(failsafe); done(); }
+  });
+
+  function start() {
+    var css = getComputedStyle(root), v = function (n) { return css.getPropertyValue(n).trim(); };
+    var INK = v('--ink'), RED = v('--red');
+    var BLOCKS = [INK, INK, INK, INK, INK, v('--brass'), v('--brass'), v('--past'), v('--present'), v('--future')];
+    var cv = box.querySelector('canvas'), x = cv.getContext('2d');
+    var W = 880, CX = 440, CY = 420, S = 520, CELL = 12, WORD_Y = 800;   // drawn at 2x for sharp screens
+    var rnd = function (i, j, k) { var n = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); };
+    var ease = function (u) { return u * u * (3 - 2 * u); };
+    var clamp = function (u) { return Math.max(0, Math.min(1, u)); };
+
+    // The mark, taken from the header logo so there is one source for its shape.
+    var mask = document.querySelector('.brand-eye mask').outerHTML;
+    var svg = function (inner) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" color="' + INK + '">' + mask + inner + '</svg>'; };
+    var EYE = '<path d="M16 100Q100 26 184 100Q100 174 16 100Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round" mask="url(#brandEye)"/>';
+    var PUPIL = '<circle cx="100" cy="100" r="13" fill="' + RED + '"/>';
+    var ARMS = '<path d="M129 49.8L141 29M71 150.2L59 171" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>';
+    var layer = function (inner) {
+      return new Promise(function (ok, no) {
+        var img = new Image();
+        img.onload = function () { var c = document.createElement('canvas'); c.width = c.height = S; c.getContext('2d').drawImage(img, 20, 20, S - 40, S - 40); ok(c); };
+        img.onerror = no;
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(inner));
+      });
+    };
+    // The wordmark, in the page's display font once it has loaded (or after a short wait).
+    var fontReady = Promise.race([
+      document.fonts && document.fonts.load ? document.fonts.load('120px "Zen Antique"', 'RoninSec') : Promise.resolve(),
+      new Promise(function (ok) { setTimeout(ok, 700); })
+    ]).catch(function () {});
+    var wordLayer = function () {
+      var c = document.createElement('canvas'), g = c.getContext('2d');
+      c.width = 720; c.height = 168;
+      g.font = '120px ' + v('--f-display'); g.textBaseline = 'middle';
+      var a = g.measureText('Ronin').width, b = g.measureText('Sec').width, x0 = (c.width - a - b) / 2;
+      g.fillStyle = INK; g.fillText('Ronin', x0, 84);
+      g.fillStyle = RED; g.fillText('Sec', x0 + a, 84);
+      return c;
+    };
+    // Split a picture into blocks: where they are, and whether a block is red.
+    var cells = function (c) {
+      var px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, list = [];
+      for (var cy = 0; cy < c.height; cy += CELL) for (var cx = 0; cx < c.width; cx += CELL) {
+        var n = 0, red = 0;
+        for (var yy = cy; yy < cy + CELL; yy += 3) for (var xx = cx; xx < cx + CELL; xx += 3) {
+          var o = (yy * c.width + xx) * 4;
+          if (px[o + 3] > 40) { n++; if (px[o] > 130 && px[o + 1] < 100) red++; }
+        }
+        if (n) list.push({ x: cx, y: cy, red: red > n / 2, i: cx / CELL, j: cy / CELL });
+      }
+      return list;
+    };
+    // Draw a picture t (0 to 1) of the way into existence. sweep > 0 makes it appear left to right.
+    var blocks = function (c, list, t, ox, oy, sweep) {
+      if (t >= 1) { x.drawImage(c, ox, oy); return; }
+      for (var n = 0; n < list.length; n++) {
+        var q = list[n];
+        var born = sweep ? (q.x / c.width) * sweep + rnd(q.i, q.j, 1) * (0.62 - sweep) : rnd(q.i, q.j, 1) * 0.62;
+        var settle = born + 0.16 + rnd(q.i, q.j, 2) * 0.18;
+        if (t >= settle) x.drawImage(c, q.x, q.y, CELL, CELL, ox + q.x, oy + q.y, CELL, CELL);
+        else if (t >= born) {
+          x.globalAlpha = Math.min(1, (t - born) / 0.05);
+          x.fillStyle = q.red ? RED : BLOCKS[Math.floor(rnd(q.i, q.j, 3) * BLOCKS.length)];
+          x.fillRect(ox + q.x, oy + q.y, CELL, CELL); x.globalAlpha = 1;
+        }
+      }
+    };
+
+    Promise.all([layer(EYE + PUPIL + ARMS), layer(EYE), layer(ARMS), layer(PUPIL), fontReady]).then(function (L) {
+      var full = L[0], eye = L[1], arms = L[2], pupil = L[3], word = wordLayer();
+      var fullCells = cells(full), wordCells = cells(word), WX = (W - word.width) / 2;
+      var t0 = performance.now(), skipAt = 0;
+      var turned = function (img, a, alpha) { x.save(); x.globalAlpha = alpha; x.translate(CX, CY); x.rotate(a); x.drawImage(img, -S / 2, -S / 2); x.restore(); };
+      var skip = function () { if (!skipAt) skipAt = performance.now(); };
+      box.addEventListener('click', skip); addEventListener('keydown', skip, { once: true });
+
+      (function frame(now) {
+        var ms = now - t0;
+        if (skipAt) ms = Math.max(ms, 3200 + (now - skipAt) * 2.5);      // skip: jump to the exit, a little faster
+        x.clearRect(0, 0, W, cv.height);
+        if (ms < 1200) {                                 // 1: digitise in
+          blocks(full, fullCells, ms / 1140, CX - S / 2, CY - S / 2, 0);
+        } else if (ms < 3200) {                          // 2: half turn, 3: rest and ping
+          var u = clamp((ms - 1200) / 1200), a = ease(u) * Math.PI;
+          if (u < 1) for (var g = 9; g >= 1; g--) {      // afterglow of the slash, like a radar arm
+            var past = ease(clamp(u - g * 0.02)) * Math.PI;
+            if (a - past > 0.01) turned(arms, past, 0.20 * (1 - g / 10));
+          } else {
+            var ph = (ms - 2400) / 800;
+            x.save(); x.globalAlpha = (1 - ph) * 0.9; x.strokeStyle = RED; x.lineWidth = 6;
+            x.beginPath(); x.arc(CX, CY, 40 + ph * 380, 0, Math.PI * 2); x.stroke(); x.restore();
+          }
+          turned(eye, a, 1); turned(arms, a, 1);
+          turned(pupil, a, 0.72 + 0.28 * Math.cos(((ms - 1200) / 500) * 2 * Math.PI));
+        } else {                                         // 4: digitise out, upside down after the half turn
+          x.save(); x.translate(CX, CY); x.rotate(Math.PI);
+          blocks(full, fullCells, 1 - (ms - 3200) / 1000, -S / 2, -S / 2, 0); x.restore();
+        }
+        // The wordmark is written in left to right while the eye forms, and leaves with it.
+        var wt = ms < 3200 ? (ms - 500) / 1300 : 1 - (ms - 3200) / 800;
+        if (wt > 0) blocks(word, wordCells, wt, WX, WORD_Y - word.height / 2, 0.4);
+        // The page fades in behind the dissolving mark.
+        if (ms > 3200) box.style.opacity = 1 - ease(clamp((ms - 3350) / 850));
+        if (ms < 4200) requestAnimationFrame(frame); else { clearTimeout(failsafe); done(); }
+      })(t0);
+    }).catch(function () { clearTimeout(failsafe); done(); });
+  }
+})();
+</script>
 <canvas id="topo" aria-hidden="true"></canvas>
 <header class="top">
   <div class="wrap">

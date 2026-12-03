@@ -84,7 +84,8 @@ a { color: inherit; }
 h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.12; }
 p { margin: 0; }
 
-/* Header */
+/* Header: in-page jumps stop exactly at the bottom of the sticky bar */
+html { scroll-padding-top: var(--hdr, 4.4rem); }
 .top {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
   background: color-mix(in srgb, var(--paper) 92%, transparent);
@@ -201,7 +202,7 @@ section.joined > .wrap { padding-top: 0; }
 
 /* Pillars */
 .pillars { display: grid; gap: var(--s3); }
-.pillar { display: grid; gap: var(--s2); padding-top: var(--s1); border-top: 3px solid var(--c); scroll-margin-top: 5rem; }
+.pillar { display: grid; gap: var(--s2); padding-top: var(--s1); border-top: 3px solid var(--c); }
 .pillar-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: start; }
 .pillar-intro { display: grid; gap: .6rem; }
 .pillar .mono { color: var(--c); }
@@ -1240,6 +1241,9 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
   try { const saved = localStorage.getItem('roninsec-filter'); if (saved) filter(saved); } catch (e) {}
 
 
+  const topBar = document.querySelector('.top');
+  const setHdr = () => document.documentElement.style.setProperty('--hdr', topBar.getBoundingClientRect().bottom + 'px');
+  setHdr(); addEventListener('resize', setHdr); if (window.ResizeObserver) new ResizeObserver(setHdr).observe(topBar);
   const nav = document.getElementById('site-nav');
   const menuBtn = nav.querySelector('.menu-btn');
   function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); }

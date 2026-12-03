@@ -294,6 +294,22 @@ a.act:hover { color: var(--c); border-color: var(--c); }
 .sib i { font-style: normal; }
 .sib:hover { color: var(--c, var(--red)); border-color: var(--c, var(--red)); }
 .post .sib { justify-self: start; font-size: .85rem; }
+/* Sound+Color */
+.sc-label { color: var(--brass); }
+.sc-feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: var(--paper-2); border-radius: 4px; border-top: 3px solid var(--brass); overflow: hidden; }
+@media (max-width: 860px) { .sc-feature { grid-template-columns: 1fr; } }
+.sc-shot { display: block; min-width: 0; }
+.sc-shot img { display: block; width: 100%; height: 100%; min-height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 12% 50%; transition: opacity .2s; }
+.sc-shot:hover img { opacity: .88; }
+.sc-body { display: grid; gap: .8rem; align-content: center; padding: var(--s2); min-width: 0; }
+.sc-body .mono { color: var(--brass); }
+.sc-body h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
+.sc-body > p:not(.mono) { color: var(--ink-2); }
+.sc-body .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; color: var(--ink-2); font-size: .92rem; }
+.sc-body .feats li::before { content: "— "; color: var(--brass); }
+.sc-body .acts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; padding-top: .2rem; }
+.sc-body .visit { border-color: var(--brass); }
+#radio { position: absolute; }
 /* Radio */
 .radio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s3); align-items: center; }
 @media (max-width: 860px) { .radio { grid-template-columns: 1fr; } }
@@ -472,8 +488,8 @@ footer .mono { color: var(--ink-2); }
         <li><a href="#journal">Journal</a></li>
         <li><a href="#network">Network</a></li>
         <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#sound-color">Sound+Color</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#radio">Radio</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="nav-social" aria-label="Find me online"><a href="mailto:roninsec42@proton.me" aria-label="Email roninsec42@proton.me" title="roninsec42@proton.me"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></a><a href="https://www.instagram.com/roninsec/" target="_blank" rel="noopener" aria-label="Instagram @roninsec" title="Instagram @roninsec"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.4"/></svg></a><a href="https://www.youtube.com/@R0N1N_42" target="_blank" rel="noopener" aria-label="YouTube @R0N1N_42" title="YouTube @R0N1N_42"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.6-3.4z" fill="currentColor"/></svg></a><a href="https://x.com/R0N1N99" target="_blank" rel="noopener" aria-label="X @R0N1N99" title="X @R0N1N99"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8.5L7 20.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg></a><a href="https://www.linkedin.com/in/jr-gumarin-1b3b68176" target="_blank" rel="noopener" aria-label="LinkedIn JR Gumarin" title="LinkedIn JR Gumarin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18M11 13v1.5h2V13"/></svg></a><a href="https://github.com/R0N1N9" target="_blank" rel="noopener" aria-label="GitHub R0N1N9" title="GitHub R0N1N9"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></a></li>
       </ul>
@@ -902,6 +918,47 @@ footer .mono { color: var(--ink-2); }
     </div>
   </section>
 
+  <section id="sound-color">
+    <span id="radio"></span>
+    <div class="wrap">
+      <p class="mono sc-label">Sound+Color</p>
+      <article class="sc-feature">
+        <a class="sc-shot" href="https://r0n1n9.github.io/sound-color/" target="_blank" rel="noopener"><img src="images/projects/sound-color.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Sound+Color opening screen: Rōnin in large serif letters, 浪人 in brass, a lone ronin in a straw hat on a dark hill under a rising sun."></a>
+        <div class="sc-body">
+          <p class="mono">Generative film · Web &amp; VR</p>
+          <h3>Every song, its own short film</h3>
+          <p>A scroll-driven walk through my R&#333;nin playlist. Each track becomes a chapter with its own generated world and animation style, while the Spotify player plays the song. The ronin is in every film: on foot, driving the SUV, camped out of it, dancing or taking a photograph.</p>
+          <ul class="feats">
+            <li>Press Begin and the reel plays each song as a film, then moves to the next</li>
+            <li>Walk it in silence, or tilt your phone to look around</li>
+            <li>In a VR headset, every film plays at once on a sphere around you; point at one to step inside</li>
+            <li>New tracks added on Spotify get a film of their own automatically</li>
+          </ul>
+          <div class="acts">
+            <a class="visit" href="https://r0n1n9.github.io/sound-color/" target="_blank" rel="noopener">Open Sound+Color <span aria-hidden="true">→</span></a>
+            <a class="act" href="https://github.com/R0N1N9/sound-color" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <div class="radio">
+      <div class="radio-info">
+        <div class="sec-head">
+          <p class="mono on-air">RoninRadio · Music with meaning</p>
+        </div>
+        <dl class="dial">
+          <div><dt class="mono">Station</dt><dd>R&#333;nin</dd></div>
+          <div><dt class="mono">Tracks</dt><dd>121</dd></div>
+          <div><dt class="mono">Signal</dt><dd>Spotify</dd></div>
+        </dl>
+        <div class="ctas"><a class="btn line" href="https://open.spotify.com/playlist/6UX24aPJiytChk13qMyCUN" target="_blank" rel="noopener">Open in Spotify <span aria-hidden="true">&#8599;</span></a></div>
+      </div>
+      <div class="radio-player">
+        <iframe title="R&#333;nin playlist on Spotify" src="https://open.spotify.com/embed/playlist/6UX24aPJiytChk13qMyCUN?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="about-ethos">
     <span id="ethos"></span>
     <div class="wrap">
@@ -943,25 +1000,6 @@ footer .mono { color: var(--ink-2); }
           <div class="future"><dt class="mono">Security</dt><dd>Cybersecurity and all things OSINT (open-source intelligence)</dd></div>
           <div class="lens"><dt class="mono">Lens</dt><dd>Photography and videography</dd></div>
         </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="radio">
-    <div class="wrap radio">
-      <div class="radio-info">
-        <div class="sec-head">
-          <p class="mono on-air">RoninRadio · Music with meaning</p>
-        </div>
-        <dl class="dial">
-          <div><dt class="mono">Station</dt><dd>R&#333;nin</dd></div>
-          <div><dt class="mono">Tracks</dt><dd>121</dd></div>
-          <div><dt class="mono">Signal</dt><dd>Spotify</dd></div>
-        </dl>
-        <div class="ctas"><a class="btn line" href="https://open.spotify.com/playlist/6UX24aPJiytChk13qMyCUN" target="_blank" rel="noopener">Open in Spotify <span aria-hidden="true">&#8599;</span></a></div>
-      </div>
-      <div class="radio-player">
-        <iframe title="R&#333;nin playlist on Spotify" src="https://open.spotify.com/embed/playlist/6UX24aPJiytChk13qMyCUN?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
     </div>
   </section>

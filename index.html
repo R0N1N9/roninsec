@@ -459,19 +459,23 @@ footer .mono { color: var(--ink-2); }
 /* Intro: the eye digitises in at the centre, scans, pings, then dissolves into the page. */
 #intro { display: none; }
 html.intro { overflow: hidden; }
-html.intro #intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: var(--paper); cursor: pointer; }
+#intro-bg { display: none; }
+html.intro #intro-bg { display: block; position: fixed; inset: 0; z-index: 1000; background: var(--paper); }
+html.intro #topo { z-index: 1001; }   /* the topographic background shows on the intro too */
+html.intro #intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1002; cursor: pointer; }
 #intro canvas { width: min(440px, 92vw); height: auto; display: block; }
 </style>
 </head>
 <body>
+<div id="intro-bg" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true"><canvas width="880" height="1040"></canvas></div>
 <script>
 /* Intro animation, 4.2 seconds: digitise in (1.2 s), half turn as the scanner (1.2 s),
    ping (0.8 s), digitise out while the page fades in (1.0 s). Click or press a key to skip. */
 (function () {
-  var root = document.documentElement, box = document.getElementById('intro');
-  if (!root.classList.contains('intro')) { box.remove(); return; }
-  function done() { root.classList.remove('intro'); box.remove(); }
+  var root = document.documentElement, box = document.getElementById('intro'), bg = document.getElementById('intro-bg');
+  function done() { root.classList.remove('intro'); box.remove(); bg.remove(); }
+  if (!root.classList.contains('intro')) { done(); return; }
   try { sessionStorage.setItem('roninsec-intro', '1'); } catch (e) {}
   var failsafe = setTimeout(done, 7000);
 
@@ -580,7 +584,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
         var wt = ms < 3200 ? (ms - 500) / 1300 : 1 - (ms - 3200) / 800;
         if (wt > 0) blocks(word, wordCells, wt, WX, WORD_Y - word.height / 2, 0.4);
         // The page fades in behind the dissolving mark.
-        if (ms > 3200) box.style.opacity = 1 - ease(clamp((ms - 3350) / 850));
+        if (ms > 3200) bg.style.opacity = 1 - ease(clamp((ms - 3350) / 850));
         if (ms < 4200) requestAnimationFrame(frame); else { clearTimeout(failsafe); done(); }
       })(t0);
     }).catch(function () { clearTimeout(failsafe); done(); });

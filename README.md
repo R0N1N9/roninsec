@@ -4,7 +4,7 @@
 
 **Security for the digital, physical, and spiritual wanderer.**
 
-RoninSec is my umbrella brand for security and reconnaissance across three timelines: the inner work rooted in the past, the field skills the present calls for, and the digital defense the future demands. This repo is the source for its website.
+RoninSec is my umbrella brand for security and reconnaissance across three timelines: the inner work rooted in the past, the field skills the present calls for, and digital defense that the future demands. This repo is the source for its website.
 
 **Live site:** https://r0n1n9.github.io/roninsec/
 

@@ -203,7 +203,10 @@ section.joined > .wrap { padding-top: 0; }
 /* Pillars */
 .pillars { display: grid; gap: var(--s3); }
 .pillar { display: grid; gap: var(--s2); padding-top: var(--s1); border-top: 3px solid var(--c); }
-.pillar-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: start; }
+.pillar-top { display: grid; gap: .9rem; }
+.practices-line { margin: 0; display: flex; flex-wrap: wrap; gap: .35rem 0; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.practices-line > *:not(:last-child)::after { content: "·"; margin: 0 .7em; color: var(--c); }
+.practices-line a { color: var(--ink); }
 .pillar-intro { display: grid; gap: .6rem; }
 .pillar .mono { color: var(--c); }
 .pillar h3 { font-size: clamp(1.8rem, 3.4vw, 2.3rem); }
@@ -317,6 +320,7 @@ a.act:hover { color: var(--c); border-color: var(--c); }
 .radio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s3); align-items: center; }
 @media (max-width: 860px) { .radio { grid-template-columns: 1fr; } }
 .radio-info { display: grid; gap: var(--s1); align-content: start; }
+.radio-label { color: var(--red); }
 .on-air { display: inline-flex; align-items: center; gap: .55rem; color: var(--red); }
 .on-air::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 60%, transparent); animation: air 2.4s ease-out infinite; }
 @keyframes air { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
@@ -389,9 +393,9 @@ a.act:hover { color: var(--c); border-color: var(--c); }
 .values { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s2); }
 .values li { display: flex; align-items: center; gap: .6rem; padding: .55rem 0; border-bottom: 1px dashed var(--rule); font-family: var(--f-display); font-size: 1.12rem; color: var(--ink); }
 .values li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red); flex: none; }
-.tenet { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: var(--s0); }
-.tenet .mono { color: var(--red); padding-top: .3rem; }
-.tenet h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.1rem; margin-bottom: .25rem; }
+.tenet { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: var(--s0); align-items: baseline; }
+.tenet .mono { color: var(--red); }
+.tenet h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.1rem; }
 .tenet p { color: var(--ink-2); }
 
 /* About */
@@ -674,7 +678,6 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
       <div class="sec-head">
         <p class="mono">The three pillars</p>
         <h2>Reconnaissance starts inside and works outward. <span class="h2-sub">The art of reknowing.</span></h2>
-        <p>A calm nervous system reads a room better. A trained body reacts faster. A clean digital footprint gives an adversary less to work with. Each pillar supports one another.</p>
       </div>
       <div class="pillars">
         <article class="pillar past" id="past">
@@ -682,20 +685,15 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             <div class="pillar-intro">
               <p class="mono">01 · Past</p>
               <h3>Inner Terrain</h3>
-              <p>Practices people have used for centuries to regulate, recover and stay present under pressure.</p>
+              <p>Regulate, recover and stay present under pressure.</p>
             </div>
-            <ul class="practices" aria-label="Practices">
-            <li><span><a class="sib" href="https://r0n1n9.github.io/roninrhythm/">Dance &amp; movement <i aria-hidden="true">→</i></a></span><span>Body</span></li>
-            <li><span>Somatic regulation</span><span>Nervous system</span></li>
-            <li><span>Coaching &amp; reflection</span><span>Mind</span></li>
-            <li><span>Contemplative practice</span><span>Spirit</span></li>
-          </ul>
+            <p class="practices-line" aria-label="Practices"><span><a class="sib" href="https://r0n1n9.github.io/roninrhythm/">Dance &amp; movement <i aria-hidden="true">→</i></a></span><span>Somatic regulation</span><span>Coaching</span><span>Contemplative practice</span></p>
           </div>
           <div class="tools one" aria-label="Inner Terrain tools">
-            <div class="proj suite"><img class="proj-shot" src="images/projects/monogatari.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Sutōri timeline: a year heading, a chapter called The House on Alder Street, and three photos from that time."><span class="pn">Monogatari <span class="jp" lang="ja">物語</span></span><span class="pk">2 apps · private</span><p>A suite of private, trauma-informed apps for re-knowing yourself by documenting your life and reading it back. Stored on your own devices and encrypted, with no accounts and no streaks.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/monogatari.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Sutōri timeline: a year heading, a chapter called The House on Alder Street, and three photos from that time."><span class="pn">Monogatari <span class="jp" lang="ja">物語</span></span><span class="pk">2 apps · private</span><p>Private, trauma-informed apps for documenting your life and reading it back. Encrypted, on your own devices.</p>
               <ul class="editions">
-                <li><span class="en">Sut&#333;ri <span class="jp" lang="ja">ストーリー</span></span><span class="ek">Desktop &amp; web</span><a class="act" href="https://github.com/R0N1N9/sutori" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><span class="ed">Interactive stories and timelines of your life: write chapters beside your own photos, placed by the day each was taken.</span></li>
-                <li><span class="en">Haiku <span class="jp" lang="ja">俳句</span></span><span class="ek">Android</span><span class="act muted">Private · link coming</span><span class="ed">The short form: a 30-second check-in, a three-line reflection and a safety plan in your pocket, flowing into Sut&#333;ri's timeline.</span></li>
+                <li><span class="en">Sut&#333;ri <span class="jp" lang="ja">ストーリー</span></span><span class="ek">Desktop &amp; web</span><a class="act" href="https://github.com/R0N1N9/sutori" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><span class="ed">Stories and timelines of your life, written beside your own photos.</span></li>
+                <li><span class="en">Haiku <span class="jp" lang="ja">俳句</span></span><span class="ek">Android</span><span class="act muted">Private · link coming</span><span class="ed">A 30-second check-in, a three-line reflection and a safety plan in your pocket.</span></li>
               </ul>
               <div class="acts"><a class="act" href="https://github.com/R0N1N9/monogatari" target="_blank" rel="noopener">Monogatari on GitHub <span aria-hidden="true">↗</span></a></div>
             </div>
@@ -706,28 +704,23 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             <div class="pillar-intro">
               <p class="mono">02 · Present</p>
               <h3>Field Craft</h3>
-              <p>Physical skills for the situations happening right now, from a tense parking lot to a missing hiker.</p>
+              <p>Physical skills for what is happening right now.</p>
             </div>
-            <ul class="practices" aria-label="Practices">
-            <li><span>Tactical self defense</span><span>Personal</span></li>
-            <li><span>Situational awareness</span><span>Everyday</span></li>
-            <li><span>Search &amp; rescue</span><span>Wilderness</span></li>
-            <li><span>Emergency readiness</span><span>Household</span></li>
-          </ul>
+            <p class="practices-line" aria-label="Practices"><span>Self defense</span><span>Situational awareness</span><span>Search &amp; rescue</span><span>Emergency readiness</span></p>
           </div>
           <div class="tools two" aria-label="Field Craft tools">
-            <div class="proj suite"><img class="proj-shot" src="images/projects/vigilance.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Vigilance console: a dark map with a layer list for aircraft, drones, weather, incidents and cameras."><span class="pn">Vigilance Suite</span><span class="pk">3 apps · 1 team</span><p>A neighborhood situational-awareness console: live aircraft and drones, weather, crime and local incidents for the area you watch. All three apps join the same encrypted team.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/vigilance.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Vigilance console: a dark map with a layer list for aircraft, drones, weather, incidents and cameras."><span class="pn">Vigilance Suite</span><span class="pk">3 apps · 1 team</span><p>A neighborhood awareness console: live aircraft, drones, weather and local incidents. Three apps, one encrypted team.</p>
               <ul class="editions">
                 <li><span class="en">Vigilance</span><span class="ek">Desktop</span><a class="act" href="https://github.com/R0N1N9/vigilance" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
                 <li><span class="en">Vigilante</span><span class="ek">Web &amp; phone</span><a class="act primary" href="https://r0n1n9.github.io/vigilante/" target="_blank" rel="noopener">Open <span aria-hidden="true">↗</span></a></li>
                 <li><span class="en">Vigil</span><span class="ek">Android</span><span class="act muted">Private · link coming</span></li>
               </ul>
             </div>
-            <div class="proj suite"><img class="proj-shot" src="images/projects/isrstudio-sar.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="ISRStudio SAR: a terrain map with a probability area for where a missing person could be now, and ranked search segments."><span class="pn">ISRStudio</span><span class="pk">Drone ISR · offline</span><p>Turns a card of drone photos into something you can act on. Runs on a laptop with no internet, and never writes to the SD card.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/isrstudio-sar.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="ISRStudio SAR: a terrain map with a probability area for where a missing person could be now, and ranked search segments."><span class="pn">ISRStudio</span><span class="pk">Drone ISR · offline</span><p>Turns drone photos into something you can act on. Offline, on a laptop.</p>
               <ul class="editions">
-                <li><span class="en">SAR</span><span class="ek">Find people</span><span class="ed">Scans every photo, ranks and maps the hits, and exports a search report and GPX/KML for ground teams.</span></li>
-                <li><span class="en">Survey</span><span class="ek">Assess a site</span><span class="ed">Sightlines, blind spots, camera placement, access points and perimeter, as a client report.</span></li>
-                <li><span class="en">Stakeout</span><span class="ek">Watch a place</span><span class="ed">A fixed camera on a gate for a day or a week: when it is busy, dead or visited out of hours.</span></li>
+                <li><span class="en">SAR</span><span class="ek">Find people</span><span class="ed">Finds people in drone photos and maps the hits for ground teams.</span></li>
+                <li><span class="en">Survey</span><span class="ek">Assess a site</span><span class="ed">Sightlines, blind spots and access points, as a client report.</span></li>
+                <li><span class="en">Stakeout</span><span class="ek">Watch a place</span><span class="ed">A fixed camera on a gate: when it is busy, dead or visited after hours.</span></li>
               </ul>
               <div class="acts"><a class="act" href="https://github.com/R0N1N9/isrstudio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a class="act" href="https://r0n1n9.github.io/roninrecon/#sar" target="_blank" rel="noopener">On RoninRecon <span aria-hidden="true">↗</span></a></div>
             </div>
@@ -738,25 +731,20 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             <div class="pillar-intro">
               <p class="mono">03 · Future</p>
               <h3>Digital OPSEC</h3>
-              <p>Protecting yourself where most threats now begin, and learning to find what is hidden in public data.</p>
+              <p>Defend yourself online. Find what is hidden in public data.</p>
             </div>
-            <ul class="practices" aria-label="Practices">
-            <li><span>Personal cyber security</span><span>Defense</span></li>
-            <li><span>OSINT investigation</span><span>Research</span></li>
-            <li><span>Privacy &amp; footprint audits</span><span>Exposure</span></li>
-            <li><span>Scam &amp; threat literacy</span><span>Awareness</span></li>
-          </ul>
+            <p class="practices-line" aria-label="Practices"><span>Cyber security</span><span>OSINT</span><span>Privacy audits</span><span>Scam &amp; threat literacy</span></p>
           </div>
           <div class="tools" aria-label="Digital OPSEC tools">
-            <div class="proj suite"><img class="proj-shot" src="images/projects/daisho.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Wakizashi web app: the Yumi home screen with modules for extraction, pivoting, triage, toolkit and rules."><span class="pn">Daisho Suite <span class="jp" lang="ja">大小</span></span><span class="pk">3 editions</span><p>One security suite carried three ways: threat intel, defense, assessment and personal OPSEC on the web, the desktop and Android.</p>
+            <div class="proj suite"><img class="proj-shot" src="images/projects/daisho.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Wakizashi web app: the Yumi home screen with modules for extraction, pivoting, triage, toolkit and rules."><span class="pn">Daisho Suite <span class="jp" lang="ja">大小</span></span><span class="pk">3 editions</span><p>One security suite in three editions: threat intel, defense and personal OPSEC.</p>
               <ul class="editions">
                 <li><span class="en">Katana <span class="jp" lang="ja">刀</span></span><span class="ek">Desktop</span><span class="act muted">Private · link coming</span></li>
                 <li><span class="en">Wakizashi <span class="jp" lang="ja">脇差</span></span><span class="ek">Web</span><a class="act primary" href="https://r0n1n9.github.io/wakizashi/" target="_blank" rel="noopener">Open <span aria-hidden="true">↗</span></a></li>
                 <li><span class="en">Tant&#333; <span class="jp" lang="ja">短刀</span></span><span class="ek">Android</span><span class="act muted">Link coming</span></li>
               </ul>
             </div>
-            <div class="proj is-private"><div class="post-cover proj-shot" aria-hidden="true"></div><span class="pn">Karambit</span><span class="pk">Testing suite</span><p>A mobile penetration testing suite for phones and mobile apps, for systems you own or are authorized to test.</p><div class="acts"><span class="act muted">In development</span></div></div>
-            <div class="proj"><img class="proj-shot" src="images/projects/netwatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="NetWatch Sonar: a 3D red wireframe of a room with Wi-Fi nodes and a motion zone, beside a list of sensing nodes."><span class="pn">NetWatch</span><span class="pk">Experimental</span><p>An experimental playground for advanced security features. It watches your local network, flags intrusions, maps who your devices talk to and senses movement in a room from Wi-Fi signals.</p><div class="acts"><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
+            <div class="proj is-private"><div class="post-cover proj-shot" aria-hidden="true"></div><span class="pn">Karambit</span><span class="pk">Testing suite</span><p>Mobile penetration testing, for systems you own or are authorized to test.</p><div class="acts"><span class="act muted">In development</span></div></div>
+            <div class="proj"><img class="proj-shot" src="images/projects/netwatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="NetWatch Sonar: a 3D red wireframe of a room with Wi-Fi nodes and a motion zone, beside a list of sensing nodes."><span class="pn">NetWatch</span><span class="pk">Experimental</span><p>An experimental playground for advanced security features: network watch, intrusion alerts and Wi-Fi motion sensing.</p><div class="acts"><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
           </div>
         </article>
       </div>
@@ -769,7 +757,6 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
       <div class="sec-head">
         <p class="mono">Journal</p>
         <h2>Notes from each timeline.</h2>
-        <p class="note">Sample entries to show the layout. Swap in your own posts as you write them.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter journal by pillar">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -954,20 +941,18 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
     <div class="wrap">
       <div class="sec-head">
         <p class="mono">The Ronin network</p>
-        <h2>One code, several crafts.</h2>
-        <p>Sibling brands that carry the RoninSec approach into specific passions.</p>
+        <h2>Sibling brands that carry the RoninSec approach into specific passions.</h2>
       </div>
       <div class="network">
         <article class="sub">
           <p class="mono">Aerial photo &amp; video · Travel</p>
           <p class="name">Ronin<em>Recon</em></p>
           <p>Adventure and travel stories told from above and with boots on the ground, aerial photography and videography for people and places worth documenting.</p>
-          <span class="status live">Live</span>
           <a class="visit" href="https://r0n1n9.github.io/roninrecon/">Visit RoninRecon <span aria-hidden="true">→</span></a>
           <div class="sub-projects">
             <p class="mono">Projects</p>
             <ul>
-              <li><img class="sp-shot" src="images/projects/intelscraperstudio.jpg" width="720" height="450" loading="lazy" decoding="async" alt="IntelScraperStudio: reviewing drone clips from a shoot, each with a score."><b>IntelScraperStudio</b><span>A studio app that imports and backs up camera and drone footage, scores every clip and learns your music library.</span><a href="https://github.com/R0N1N9/intelscraperstudio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+              <li><img class="sp-shot" src="images/projects/intelscraperstudio.jpg" width="720" height="450" loading="lazy" decoding="async" alt="IntelScraperStudio: reviewing drone clips from a shoot, each with a score."><b>IntelScraperStudio</b><span>Imports and backs up camera and drone footage, and scores every clip.</span><a href="https://github.com/R0N1N9/intelscraperstudio" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </article>
@@ -975,25 +960,23 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
           <p class="mono">Dance instruction · Music production</p>
           <p class="name">Ronin<em>Rhythm</em></p>
           <p>Bachata, Kizomba and Fusion lessons wherever I travel, plus Bachazomba and Kizchata, my own blend of the two, and DJ sets for partner-dance socials. 200+ venues and counting.</p>
-          <span class="status live">Live</span>
           <a class="visit" href="https://r0n1n9.github.io/roninrhythm/">Visit RoninRhythm <span aria-hidden="true">→</span></a>
           <div class="sub-projects">
             <p class="mono">Projects</p>
             <ul>
-              <li><img class="sp-shot" src="images/projects/sway.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Sway: dance socials near Denver on the traveler's dates, with an itinerary to Atlanta."><b>Sway</b><span>Find Bachata, Kizomba, Salsa, Zouk and fusion socials, classes and festivals wherever you are. In development.</span><a href="https://r0n1n9.github.io/roninrhythm/#sway" target="_blank" rel="noopener">Learn more <span aria-hidden="true">↗</span></a></li>
+              <li><img class="sp-shot" src="images/projects/sway.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Sway: dance socials near Denver on the traveler's dates, with an itinerary to Atlanta."><b>Sway</b><span>Find partner-dance socials, classes and festivals wherever you are. In development.</span><a href="https://r0n1n9.github.io/roninrhythm/#sway" target="_blank" rel="noopener">Learn more <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </article>
         <article class="sub">
           <p class="mono">Activism · Advocacy</p>
           <p class="name">Ronin<em>RxISK</em></p>
-          <p>Research efforts, education, and safety practices for people who show up for their communities and the causes they believe in. Now live: psychiatric medication harm and PSSD research, plus the PSSD Atlas evidence map.</p>
-          <span class="status live">Live</span>
+          <p>Research efforts, education, and safety practices for people who show up for their communities and the causes they believe in.</p>
           <a class="visit" href="https://r0n1n9.github.io/roninrxisk/">Visit RoninRxISK <span aria-hidden="true">→</span></a>
           <div class="sub-projects">
             <p class="mono">Projects</p>
             <ul>
-              <li><img class="sp-shot" src="images/projects/pssd-atlas.jpg" width="720" height="450" loading="lazy" decoding="async" alt="PSSD Atlas: headline counts of papers, trials and drug-safety signals, with links to each section."><b>PSSD Atlas</b><span>A living evidence map of PSSD research: every indexed paper, preprint and trial, plus drug-safety signals from FDA reports.</span><a href="https://claude.ai/artifact/EN98KYUks86xpNexsLm2dq" target="_blank" rel="noopener">Open the web app <span aria-hidden="true">↗</span></a></li>
+              <li><img class="sp-shot" src="images/projects/pssd-atlas.jpg" width="720" height="450" loading="lazy" decoding="async" alt="PSSD Atlas: headline counts of papers, trials and drug-safety signals, with links to each section."><b>PSSD Atlas</b><span>A living evidence map of PSSD research and drug-safety signals.</span><a href="https://claude.ai/artifact/EN98KYUks86xpNexsLm2dq" target="_blank" rel="noopener">Open the web app <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </article>
@@ -1005,9 +988,8 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
     <span id="games"></span>
     <div class="wrap">
       <div class="sec-head">
-        <p class="mono">Game &amp; experience development</p>
-        <h2>Worlds to practise in. <span class="h2-sub">Play is training too.</span></h2>
-        <p>The same three timelines, built as places you can step into: one for slowing down and noticing, one for recon and nerve after dark. Everything runs in the browser, with no install.</p>
+        <p class="mono">Experiences</p>
+        <h2>Play is training too.</h2>
       </div>
       <div class="games">
         <article class="game past">
@@ -1016,14 +998,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             <p class="mono">Inner Terrain · Haiku game · Web</p>
             <h3>Three Breaths <span class="jp" lang="ja">三つの息</span></h3>
             <p class="tag">Sit somewhere beautiful. Look at three things. Leave with three lines.</p>
-            <p>A calm haiku game for peace of mind. You sit beside Ren, a retired ronin who traded the sword for a brush, choose what to look at, and build a haiku one line at a time. Every poem goes into your scroll.</p>
-            <ul class="feats">
-              <li>Three painted places, with dawn, day, dusk or night, rain, snow, falling leaves and fog</li>
-              <li>Drag to look around; the view drifts back to what you were watching</li>
-              <li>Generative koto, bamboo flute and temple bell, made live in the browser</li>
-              <li>Ready lines, your own words, or ideas from Ren. Works offline, installs like an app</li>
-            </ul>
-            <span class="status live">Live</span>
+            <p>A calm haiku game. Sit beside Ren, a retired ronin, choose what to look at and build a haiku one line at a time.</p>
             <div class="acts">
               <a class="visit" href="https://r0n1n9.github.io/threebreaths/" target="_blank" rel="noopener">Play Three Breaths <span aria-hidden="true">→</span></a>
               <a class="act" href="https://github.com/R0N1N9/threebreaths" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -1036,15 +1011,13 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             <p class="mono">Digital OPSEC · Original IP · Franchise</p>
             <h3>NightWatch</h3>
             <p class="tag">Eyes open. Lights out.</p>
-            <p>Near-future spec ops at night. In 2039 an autonomous security AI called SENTINEL locked humanity out of its own infrastructure. Every night, while it retrains, its defences thin out: the Batch Window. NightWatch is the small human program that works inside it. Recon first, then the shot.</p>
+            <p>Near-future spec ops at night. In 2039 a security AI locked humanity out of its own infrastructure. NightWatch works in the hours its defences thin out.</p>
             <ul class="editions" aria-label="NightWatch games">
-              <li><span class="en">Sniper Cell</span><span class="ek">1v1 duel · co-op stealth</span><a class="act" href="https://r0n1n9.github.io/snipercellnightwatch/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a><span class="ed">A long-range sniper duel, peer to peer in the browser, plus NightWatch: a two-player infiltration of a guarded data-center tower.</span></li>
-              <li><span class="en">NightWatch: Command</span><span class="ek">RTS</span><span class="act muted">Private · link coming</span><span class="ed">Hold the command post and drop fireteams by stealth pod against SENTINEL's night shift.</span></li>
-              <li><span class="en">NightLens</span><span class="ek">CTI &amp; OSINT console</span><span class="act muted">Private · link coming</span><span class="ed">A real threat-intelligence console, and the franchise's in-world interface.</span></li>
-              <li><span class="en">NightWatch: Killhouse</span><span class="ek">5v5 tactical</span><span class="act muted">Prototype</span><span class="ed">Round-based team play where each side shares one overhead drone view.</span></li>
+              <li><span class="en">Sniper Cell</span><span class="ek">1v1 duel · co-op stealth</span><a class="act" href="https://r0n1n9.github.io/snipercellnightwatch/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a><span class="ed">A long-range sniper duel in the browser, plus a two-player infiltration.</span></li>
+              <li><span class="en">NightWatch: Command</span><span class="ek">RTS</span><span class="act muted">Private · link coming</span><span class="ed">Drop fireteams by stealth pod against the night shift.</span></li>
+              <li><span class="en">NightLens</span><span class="ek">CTI &amp; OSINT console</span><span class="act muted">Private · link coming</span><span class="ed">A real threat-intelligence console that doubles as the in-world interface.</span></li>
+              <li><span class="en">NightWatch: Killhouse</span><span class="ek">5v5 tactical</span><span class="act muted">Prototype</span><span class="ed">Team rounds where each side shares one drone view.</span></li>
             </ul>
-            <p>Behind them sits one IP bible: world, factions, characters, arsenal, art direction and audio, so every game shares the same canon.</p>
-            <span class="status live">Sniper Cell live</span>
             <div class="acts">
               <a class="visit" href="https://r0n1n9.github.io/snipercellnightwatch/#nightwatch" target="_blank" rel="noopener">Play NightWatch co-op <span aria-hidden="true">→</span></a>
             </div>
@@ -1063,13 +1036,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
         <div class="sc-body">
           <p class="mono">Generative film · Web &amp; VR</p>
           <h3>Every song, its own short film</h3>
-          <p>A scroll-driven walk through my R&#333;nin playlist. Each track becomes a chapter with its own generated world and animation style, while the Spotify player plays the song. The ronin is in every film: on foot, driving the SUV, camped out of it, dancing or taking a photograph.</p>
-          <ul class="feats">
-            <li>Press Begin and the reel plays each song as a film, then moves to the next</li>
-            <li>Walk it in silence, or tilt your phone to look around</li>
-            <li>In a VR headset, every film plays at once on a sphere around you; point at one to step inside</li>
-            <li>New tracks added on Spotify get a film of their own automatically</li>
-          </ul>
+          <p>A walk through my R&#333;nin playlist. Each track plays as its own generated film, on the web or in VR.</p>
           <div class="acts">
             <a class="visit" href="https://r0n1n9.github.io/sound-color/" target="_blank" rel="noopener">Open Sound+Color <span aria-hidden="true">→</span></a>
             <a class="act" href="https://github.com/R0N1N9/sound-color" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -1079,13 +1046,8 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
       <div class="radio">
       <div class="radio-info">
         <div class="sec-head">
-          <p class="mono on-air">RoninRadio · Music with meaning</p>
+          <p class="mono radio-label">RoninRadio · Music with meaning</p>
         </div>
-        <dl class="dial">
-          <div><dt class="mono">Station</dt><dd>R&#333;nin</dd></div>
-          <div><dt class="mono">Tracks</dt><dd>121</dd></div>
-          <div><dt class="mono">Signal</dt><dd>Spotify</dd></div>
-        </dl>
         <div class="ctas"><a class="btn line" href="https://open.spotify.com/playlist/6UX24aPJiytChk13qMyCUN" target="_blank" rel="noopener">Open in Spotify <span aria-hidden="true">&#8599;</span></a></div>
       </div>
       <div class="radio-player">
@@ -1112,9 +1074,9 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             <p class="values-label mono">Core values</p>
             <ul class="values"><li>Independence</li><li>Adaptability</li><li>Resourcefulness</li><li>Safety &amp; security</li><li>Clarity</li><li>Mobility</li><li>Flexibility</li><li>Variety</li><li>Beauty</li><li>Authenticity</li></ul>
           </div>
-          <div class="tenet"><span class="mono">I</span><div><h3>Know your own terrain</h3><p>Awareness of the world starts with awareness of yourself.</p></div></div>
-          <div class="tenet"><span class="mono">II</span><div><h3>Train for the moment you are in</h3><p>Skills you practice are the only ones you can count on under stress.</p></div></div>
-          <div class="tenet"><span class="mono">III</span><div><h3>Prepare for what is coming</h3><p>Threats change shape. Your defenses should keep pace.</p></div></div>
+          <div class="tenet"><span class="mono">I</span><div><h3>Know your own terrain</h3></div></div>
+          <div class="tenet"><span class="mono">II</span><div><h3>Train for the moment you are in</h3></div></div>
+          <div class="tenet"><span class="mono">III</span><div><h3>Prepare for what is coming</h3></div></div>
         </div>
       </div>
     </div>
@@ -1126,8 +1088,8 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
         <div class="sec-head">
           <h2>About me.</h2>
           <div class="bio">
-            <p>I'm a nomad with a background in cybersecurity. For more than five years I've lived on the road. Along the way I've traveled across all 50 states and to nearly 30 countries.</p>
-            <p>RoninSec is where everything I care about meets: Protecting information, people, and the mind — moving gracefully, and documenting the places I pass through, and passing what I learn along the way.</p>
+            <p>I'm a nomad with a background in cybersecurity. I've lived on the road for more than five years, across all 50 states and nearly 30 countries.</p>
+            <p>RoninSec is where everything I care about meets: protecting information, people and the mind, moving gracefully, documenting the places I pass through, and passing on what I learn.</p>
           </div>
         </div>
         <dl class="interests" aria-label="Interests">
@@ -1168,7 +1130,6 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
           <label class="field" for="cf-msg"><span class="mono">Message</span><textarea id="cf-msg" name="message" rows="6" required></textarea></label>
           <div class="submit-row">
             <button class="btn solid" type="submit" id="cf-send">Send message</button>
-            <p class="hint">Goes straight to my inbox. Or email <a href="mailto:roninsec42@proton.me">roninsec42@proton.me</a>.</p>
           </div>
           <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
         </form>

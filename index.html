@@ -321,7 +321,6 @@ a.act:hover { color: var(--c); border-color: var(--c); }
 .radio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s3); align-items: center; }
 @media (max-width: 860px) { .radio { grid-template-columns: 1fr; } }
 .radio-info { display: grid; gap: var(--s1); align-content: start; }
-.radio-label { color: var(--red); }
 .on-air { display: inline-flex; align-items: center; gap: .55rem; color: var(--red); }
 .on-air::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 60%, transparent); animation: air 2.4s ease-out infinite; }
 @keyframes air { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
@@ -1048,7 +1047,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
       <div class="radio">
       <div class="radio-info">
         <div class="sec-head">
-          <p class="mono radio-label">RoninRadio · Music with meaning</p>
+          <p class="mono on-air">RoninRadio · Music with meaning</p>
         </div>
         <div class="ctas"><a class="btn line" href="https://open.spotify.com/playlist/6UX24aPJiytChk13qMyCUN" target="_blank" rel="noopener">Open in Spotify <span aria-hidden="true">&#8599;</span></a></div>
       </div>

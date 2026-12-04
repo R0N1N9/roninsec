@@ -6,7 +6,7 @@
 
 RoninSec is my umbrella brand for security and reconnaissance across three timelines: the inner work rooted in the past, the field skills the present calls for, and digital defense that the future demands. This repo is the source for its website.
 
-**Live site:** https://r0n1n9.github.io/roninsec/
+**Live site:** https://roninsec.org/
 
 ![RoninSec homepage: hero with the three timelines, Past, Present and Future](docs/screenshots/home.png)
 
@@ -44,7 +44,7 @@ Sibling brands that carry the RoninSec approach into specific passions. Each has
 
 | Brand | Focus | Site | Projects |
 |---|---|---|---|
-| [RoninRecon](https://github.com/R0N1N9/roninrecon) | Aerial photo & video, travel | https://r0n1n9.github.io/roninrecon/ | [IntelScraperStudio](https://github.com/R0N1N9/intelscraperstudio): imports, backs up and scores camera and drone footage |
+| [RoninRecon](https://github.com/R0N1N9/roninrecon) | Aerial photo & video, travel | https://roninrecon.com/ | [IntelScraperStudio](https://github.com/R0N1N9/intelscraperstudio): backs up camera and drone cards, scores every clip and photo, and cuts a story from each shoot to your music |
 | [RoninRhythm](https://github.com/R0N1N9/roninrhythm) | Dance instruction, DJ & music production | https://r0n1n9.github.io/roninrhythm/ | [Sway](https://r0n1n9.github.io/roninrhythm/#sway): find partner-dance socials, classes and festivals anywhere (in development) |
 | [RoninRxISK](https://github.com/R0N1N9/roninrxisk) | Psych med harm & PSSD research | https://r0n1n9.github.io/roninrxisk/ | [PSSD Atlas](https://claude.ai/artifact/EN98KYUks86xpNexsLm2dq) (web app): a living evidence map of PSSD research and drug-safety signals |
 

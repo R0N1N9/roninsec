@@ -19,14 +19,14 @@ Mind, body, spirit: movement, somatic regulation, coaching and contemplative pra
 
 | Offering | What it is | Links |
 |---|---|---|
-| [**Monogatari**](https://github.com/R0N1N9/monogatari) 物語 | A suite of private, trauma-informed apps for re-knowing yourself by documenting your life: **Sutōri** ストーリー (desktop and web: stories and timelines of your life beside your photos) and **Haiku** 俳句 (Android: 30-second check-ins, three-line reflections and a pocket safety plan) | [Monogatari](https://github.com/R0N1N9/monogatari) · [Sutōri](https://github.com/R0N1N9/sutori) · Haiku: private repo |
+| [**Monogatari**](https://github.com/R0N1N9/monogatari) 物語 | A suite of private, trauma-informed apps for re-knowing yourself by documenting your life: **Sutōri** ストーリー (desktop and web: stories and timelines of your life beside your photos) and **Haiku** 俳句 (Android: 30-second check-ins, three-line reflections and a pocket safety plan) | [Open Sutōri](https://r0n1n9.github.io/sutori/) · [Monogatari](https://github.com/R0N1N9/monogatari) · [Sutōri on GitHub](https://github.com/R0N1N9/sutori) |
 
 ### Present · Field Craft
 Defense, rescue, readiness: self defense, situational awareness, search and rescue and emergency readiness.
 
 | Offering | What it is | Links |
 |---|---|---|
-| **Vigilance Suite** | Neighborhood situational-awareness console in three apps that join the same encrypted team: **Vigilance** (desktop), **Vigilante** (web and Field Agent phone app) and **Vigil** (Android) | [Open Vigilante](https://r0n1n9.github.io/vigilante/) · [Vigilance on GitHub](https://github.com/R0N1N9/vigilance) · Vigil: private repo |
+| **Vigilance Suite** | Neighborhood situational-awareness console in three apps that join the same encrypted team: **Vigilance** (desktop), **Vigilante** (web and Field Agent phone app) and **Vigil** (Android) | [Open Vigilante](https://r0n1n9.github.io/vigilante/) |
 | [**ISRStudio**](https://github.com/R0N1N9/isrstudio) | Offline drone ISR tools in three sections: **SAR** (find people in drone photos, export for ground teams), **Survey** (site security assessment) and **Stakeout** (activity patterns from a fixed camera) | [GitHub](https://github.com/R0N1N9/isrstudio) |
 
 ### Future · Digital OPSEC
@@ -34,7 +34,7 @@ Cyber security, OSINT, privacy and threat literacy.
 
 | Offering | What it is | Links |
 |---|---|---|
-| **Daisho Suite** 大小 | One security suite in three editions: **Katana** 刀 (desktop), **Wakizashi** 脇差 (web) and **Tantō** 短刀 (Android, formerly karambit) | [Open Wakizashi](https://r0n1n9.github.io/wakizashi/) · [Wakizashi on GitHub](https://github.com/R0N1N9/wakizashi) · Katana and Tantō: links coming |
+| **Daisho Suite** 大小 | One security suite in three editions: **Katana** 刀 (desktop), **Wakizashi** 脇差 (web) and **Tantō** 短刀 (Android, formerly karambit) | [Open Wakizashi](https://r0n1n9.github.io/wakizashi/) · [Wakizashi on GitHub](https://github.com/R0N1N9/wakizashi) |
 | **Karambit** | Testing suite: mobile penetration testing, for systems you own or are authorized to test | In development |
 | [**NetWatch**](https://github.com/R0N1N9/netwatch) | Experimental playground for advanced security features. A network and spatial-sensing console: hosts and intrusion alerts on your network, who your devices talk to, and Wi-Fi presence sensing | [GitHub](https://github.com/R0N1N9/netwatch) |
 
@@ -55,7 +55,7 @@ Worlds built around the same three timelines. Everything runs in the browser.
 | Game | What it is | Links |
 |---|---|---|
 | [**Three Breaths**](https://github.com/R0N1N9/threebreaths) 三つの息 | Inner Terrain. A calm haiku game: sit beside Ren in a painted place, choose what to look at, and build a haiku line by line to generative koto and flute music | [Play](https://r0n1n9.github.io/threebreaths/) · [GitHub](https://github.com/R0N1N9/threebreaths) |
-| **NightWatch** | Digital OPSEC. An original near-future spec-ops IP: SENTINEL, the Batch Window and the human program that works inside it. Games: **Sniper Cell** (1v1 duel and co-op stealth), **NightWatch: Command** (RTS), **NightLens** (CTI and OSINT console), **Killhouse** (5v5 prototype) | [Play Sniper Cell](https://r0n1n9.github.io/snipercellnightwatch/) · IP bible, Command and NightLens: private repos |
+| **NightWatch** | Digital OPSEC. An original near-future spec-ops IP: SENTINEL, the Batch Window and the human program that works inside it. Games: **Sniper Cell** (1v1 duel and co-op stealth), **NightWatch C2** (RTS), **NightLens** (AI-security watch floor), **Killhouse** (5v5 prototype) | [Play Sniper Cell](https://r0n1n9.github.io/snipercellnightwatch/) · [Play NightWatch C2](https://r0n1n9.github.io/nightwatchc2/) |
 
 ## Screenshots
 

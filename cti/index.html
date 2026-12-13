@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Threat intelligence · RoninSec</title>
+<meta name="description" content="Finished cyber threat intelligence from RoninSec: analyst-confirmed reports with STIX 2.1 bundles, indicators and YARA rules. TLP:CLEAR.">
+<script>try { if (localStorage.getItem('roninsec-mode') === 'light') document.documentElement.setAttribute('data-mode', 'light'); } catch (e) {}</script>
+<link rel="canonical" href="https://roninsec.org/cti/">
+<meta property="og:title" content="Threat intelligence · RoninSec">
+<meta property="og:description" content="Analyst-confirmed threat reports with STIX 2.1 bundles, indicators and YARA rules. TLP:CLEAR.">
+<meta property="og:url" content="https://roninsec.org/cti/">
+<meta property="og:image" content="https://roninsec.org/images/og-card.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='36' fill='%23121412'/%3E%3Cg transform='translate%28100 100%29 scale%28.9%29 translate%28-100 -100%29'%3E%3Cmask id='e'%3E%3Cpath d='M16 100Q100 26 184 100Q100 174 16 100Z' fill='%23fff'/%3E%3Cg fill='none' stroke='%23000' stroke-width='11' stroke-linejoin='round'%3E%3Cpath d='M141.2 100L142.4 103.7L142.8 107.6L142.5 111.4L141.5 115.1L139.7 118.5L137.4 121.6L134.7 124.3L131.8 126.7L128.8 128.8L125.8 130.7L122.7 132.5L119.7 134.2L116.7 135.7L113.5 137.1L110.2 138.2L106.9 139L103.4 139.3L100 139.2L96.6 138.7L93.3 137.9L90.1 136.9L87 135.7L83.9 134.6L80.7 133.3L77.6 132.1L74.3 130.6L71.1 128.9L68 126.8L65.2 124.3L62.9 121.4L61.2 118.1L60.2 114.5L59.8 110.8L60.1 107L60.8 103.4L61.8 100L62.9 96.8L63.9 93.6L64.8 90.6L65.6 87.5L66.2 84.2L66.9 80.9L67.8 77.5L69.1 74.1L70.8 70.8L73 67.8L75.7 65.2L78.7 63.1L82 61.5L85.5 60.3L89.1 59.5L92.8 58.9L96.4 58.6L100 58.6L103.6 58.7L107.2 59.2L110.7 60L114.1 61.3L117.2 63.1L120 65.3L122.5 67.9L124.5 70.7L126.3 73.7L127.7 76.7L129.1 79.6L130.5 82.4L132 85.1L133.7 87.7L135.6 90.4L137.7 93.4L139.6 96.5Z'/%3E%3Cpath d='M127.7 100L127 102.4L126 104.6L124.9 106.7L123.6 108.6L122.4 110.5L121.3 112.3L120.1 114.1L118.9 115.9L117.6 117.6L116.2 119.3L114.6 120.8L112.8 122.1L110.8 123.2L108.7 124L106.6 124.6L104.4 125.1L102.2 125.4L100 125.8L97.7 126.1L95.4 126.3L92.9 126.5L90.4 126.4L87.9 126L85.4 125.2L83.2 124L81.3 122.3L79.8 120.2L78.8 117.8L78.2 115.3L78 112.7L78 110.3L78 108L78.1 105.9L78 103.9L77.7 101.9L77.3 100L76.8 98L76.3 95.8L76 93.6L76 91.2L76.3 88.9L77 86.7L78 84.6L79.3 82.7L80.9 80.9L82.6 79.3L84.5 77.8L86.4 76.5L88.4 75.2L90.6 74L92.8 73.1L95.1 72.4L97.6 72.1L100 72.2L102.4 72.7L104.7 73.6L106.7 74.9L108.6 76.4L110.3 77.9L111.9 79.5L113.4 80.9L115 82.2L116.6 83.4L118.5 84.5L120.4 85.7L122.3 87.1L124.2 88.7L125.8 90.6L127 92.8L127.7 95.1L128 97.6Z'/%3E%3C/g%3E%3Ccircle cx='100' cy='100' r='20' fill='%23000'/%3E%3C/mask%3E%3Cpath d='M16 100Q100 26 184 100Q100 174 16 100Z' fill='%23DAD6CA' stroke='%23DAD6CA' stroke-width='8' stroke-linejoin='round' mask='url%28%23e%29'/%3E%3Ccircle cx='100' cy='100' r='13' fill='%23B03A36'/%3E%3Cpath d='M129 49.8L141 29M71 150.2L59 171' fill='none' stroke='%23DAD6CA' stroke-width='16' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Zen+Antique&display=swap">
+<style>
+/* Same tokens as the home page (index.html). Reports are read from the public R0N1N9/cti repo in the browser. */
+:root {
+  color-scheme: dark;
+  --paper: #121412; --paper-2: #1C1F1E; --ink: #DAD6CA; --ink-2: #9A978A; --rule: #2D3230;
+  --brass: #A8957A; --red: #B03A36; --future: #5E918A;
+  --f-display: "Zen Antique", "Hiragino Mincho ProN", Georgia, serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --wrap: 60rem;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root[data-mode="light"] {
+  color-scheme: light;
+  --paper: #E6E2D8; --paper-2: #DAD5C8; --ink: #161816; --ink-2: #4E4B42; --rule: #BFB9AB;
+  --brass: #6B5B43; --red: #9A2F2B; --future: #36615A;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 1rem; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.15; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.hanko { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 21px; height: 40px; background: #B03A36; border-radius: 3px; color: #F2EFE7; font-family: var(--f-display); font-size: 14px; line-height: 1.08; }
+.brand b { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; }
+.top nav { display: flex; gap: 1.2rem; }
+.top nav a { text-decoration: none; color: var(--ink-2); }
+.top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+main { padding-block: 2.5rem 4rem; display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); }
+.kicker { color: var(--future); }
+.lede { color: var(--ink-2); max-width: 46rem; }
+.tlp { display: inline-block; border: 1px solid var(--ink-2); border-radius: 2px; padding: .1rem .45rem; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.list li { border-bottom: 1px solid var(--rule); }
+.list a { display: grid; gap: .4rem; padding: 1.1rem 0; text-decoration: none; }
+.list a:hover h2 { color: var(--future); }
+.list h2 { font-family: var(--f-body); font-weight: 600; font-size: 1.12rem; line-height: 1.3; }
+.list p { margin: 0; color: var(--ink-2); }
+.meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; color: var(--ink-2); font-family: var(--f-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+.meta .id { color: var(--future); }
+.meta .withdrawn { color: var(--red); }
+.files { display: flex; flex-wrap: wrap; gap: .5rem; }
+.btn { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px; padding: .45rem .7rem; background: var(--paper-2); cursor: pointer; }
+.btn:hover { border-color: var(--future); color: var(--future); }
+.report { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.report h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.prose { min-width: 0; }
+.prose h2 { font-size: 1.45rem; margin: 2rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.prose h3 { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 1.4rem 0 .5rem; }
+.prose p { margin: .6rem 0; }
+.prose ul, .prose ol { margin: .6rem 0; padding-left: 1.3rem; }
+.prose li { margin: .3rem 0; }
+.prose a { color: var(--future); text-underline-offset: 2px; overflow-wrap: anywhere; }
+.prose code { font-family: var(--f-mono); font-size: .86em; background: var(--paper-2); padding: .08em .3em; border-radius: 2px; overflow-wrap: anywhere; }
+.prose pre { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px; padding: .9rem 1rem; overflow-x: auto; font-family: var(--f-mono); font-size: .8rem; line-height: 1.5; }
+.prose pre code { background: none; padding: 0; overflow-wrap: normal; }
+.prose blockquote { margin: .8rem 0; padding: .6rem 1rem; border-left: 3px solid var(--red); background: var(--paper-2); }
+.tablewrap { overflow-x: auto; margin: .8rem 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.prose th { text-align: left; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 400; }
+.prose th, .prose td { padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.note { color: var(--ink-2); }
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--ink-2); font-size: .9rem; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="RoninSec home"><span class="hanko" aria-hidden="true"><span>浪</span><span>人</span></span><b>RoninSec</b></a>
+    <nav aria-label="Main" class="mono"><a href="/cti/" aria-current="page">Threat intel</a><a href="/">Home</a></nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"><p class="note">Loading reports…</p></main>
+<footer><div class="wrap">Every report is TLP:CLEAR and may be shared freely. Indicators are defanged leads for investigation: validate them in your own environment before blocking. Source: <a href="https://github.com/R0N1N9/cti">github.com/R0N1N9/cti</a>.</div></footer>
+<script>
+(function () {
+  "use strict";
+  // The public finished-intel repo. feed.json lists every report with links to its files (docs/publishing.md there).
+  var FEED = "https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json";
+  var FILE_LABEL = { stix: "STIX 2.1", iocs_csv: "IOCs .csv", iocs_json: "IOCs .json", yara: "YARA", sigma: "Sigma", suricata: "Suricata" };
+  var app = document.getElementById("app");
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function safeUrl(u) { return /^https:\/\//i.test(u) ? u : ""; }
+
+  // Inline Markdown to DOM nodes: `code`, **bold** and [text](https link). Text only ever enters as text nodes.
+  function inline(text, into) {
+    var re = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) into.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[1] !== undefined) into.appendChild(el("code", { text: m[1] }));
+      else if (m[2] !== undefined) { var b = el("strong"); inline(m[2], b); into.appendChild(b); }
+      else {
+        var href = safeUrl(m[4]);
+        if (href) { var a = el("a", { href: href, rel: "noopener noreferrer", target: "_blank" }); inline(m[3], a); into.appendChild(a); }
+        else into.appendChild(document.createTextNode(m[3]));
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) into.appendChild(document.createTextNode(text.slice(last)));
+    return into;
+  }
+  function cells(line) {
+    return line.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split(/(?<!\\)\|/).map(function (c) { return c.trim().replace(/\\\|/g, "|"); });
+  }
+  // The subset of Markdown the publisher writes: headings, paragraphs, lists, tables, code fences, quotes.
+  function markdown(src) {
+    var out = el("div", { "class": "prose" });
+    var lines = src.replace(/\r/g, "").split("\n"), i = 0;
+    if (lines[0] === "---") { i = 1; while (i < lines.length && lines[i] !== "---") i++; i++; }   // front matter
+    while (i < lines.length) {
+      var line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      var h = /^(#{1,4})\s+(.*)$/.exec(line);
+      if (h) { if (h[1].length > 1) out.appendChild(inline(h[2], el(h[1].length === 2 ? "h2" : "h3"))); i++; continue; }
+      if (/^```/.test(line)) {
+        var buf = []; i++;
+        while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+        i++; out.appendChild(el("pre", {}, [el("code", { text: buf.join("\n") })])); continue;
+      }
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+        var table = el("table"), head = el("tr");
+        cells(line).forEach(function (c) { head.appendChild(inline(c, el("th"))); });
+        table.appendChild(el("thead", {}, [head]));
+        var body = el("tbody"); i += 2;
+        while (i < lines.length && /^\s*\|/.test(lines[i])) {
+          var tr = el("tr"); cells(lines[i++]).forEach(function (c) { tr.appendChild(inline(c, el("td"))); }); body.appendChild(tr);
+        }
+        table.appendChild(body); out.appendChild(el("div", { "class": "tablewrap" }, [table])); continue;
+      }
+      var li = /^(\s*)([-*]|\d+\.)\s+(.*)$/.exec(line);
+      if (li) {
+        var list = el(/\d/.test(li[2]) ? "ol" : "ul");
+        while (i < lines.length && (li = /^(\s*)([-*]|\d+\.)\s+(.*)$/.exec(lines[i]))) { list.appendChild(inline(li[3], el("li"))); i++; }
+        out.appendChild(list); continue;
+      }
+      if (/^>\s?/.test(line)) {
+        var q = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ""));
+        out.appendChild(el("blockquote", {}, [inline(q.join(" "), el("p"))])); continue;
+      }
+      var para = [];
+      while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|\s*\||\s*([-*]|\d+\.)\s|>)/.test(lines[i])) para.push(lines[i++]);
+      if (!para.length) para.push(lines[i++]);
+      if (/^\*\*TLP:CLEAR\*\* · /.test(para[0])) continue;   // the page header already says this
+      out.appendChild(inline(para.join(" "), el("p")));
+    }
+    return out;
+  }
+
+  function meta(r) {
+    return el("div", { "class": "meta" }, [
+      el("span", { "class": "id", text: r.id }), el("span", { text: r.type }), el("span", { text: "Confidence " + r.confidence }),
+      el("span", { text: r.updated !== r.published ? "Updated " + r.updated : "Published " + r.published }),
+      r.status === "withdrawn" ? el("span", { "class": "withdrawn", text: "Withdrawn" }) : null,
+      r.indicator_count ? el("span", { text: r.indicator_count + (r.indicator_count === 1 ? " indicator" : " indicators") }) : null
+    ]);
+  }
+  function intro() {
+    return el("div", {}, [
+      el("p", { "class": "mono kicker", text: "Future · Digital OPSEC" }),
+      el("h1", { text: "Threat intelligence" }),
+      el("p", { "class": "lede", text: "Finished reports on threat activity that had little or no public write-up when it was found. Each one is confirmed by an analyst before it is published, and comes with a STIX 2.1 bundle, its indicators and detection rules." })
+    ]);
+  }
+  function showList(feed) {
+    document.title = "Threat intelligence · RoninSec";
+    app.replaceChildren(intro());
+    if (!feed.reports.length) { app.appendChild(el("p", { "class": "note", text: "No reports published yet." })); return; }
+    var ul = el("ul", { "class": "list" });
+    feed.reports.forEach(function (r) {
+      ul.appendChild(el("li", {}, [el("a", { href: "?r=" + encodeURIComponent(r.id) }, [meta(r), el("h2", { text: r.title }), el("p", { text: r.summary })])]));
+    });
+    app.appendChild(ul);
+  }
+  function showReport(feed, id) {
+    var r = feed.reports.filter(function (x) { return x.id.toLowerCase() === id.toLowerCase(); })[0];
+    if (!r) { app.replaceChildren(el("p", { "class": "note" }, ["There is no report " + id + ". ", el("a", { href: "/cti/", text: "All reports" })])); return; }
+    document.title = r.id + ": " + r.title + " · RoninSec";
+    var files = el("div", { "class": "files" });
+    Object.keys(r.files || {}).forEach(function (k) {
+      var href = safeUrl(r.files[k]);
+      if (href) files.appendChild(el("a", { "class": "btn", href: href, target: "_blank", rel: "noopener noreferrer", text: FILE_LABEL[k] || k }));
+    });
+    if (r.tweet) files.appendChild(el("a", { "class": "btn", href: "https://x.com/intent/post?text=" + encodeURIComponent(r.tweet), target: "_blank", rel: "noopener noreferrer", text: "Share on X" }));
+    var body = el("div", {}, [el("p", { "class": "note", text: "Loading report…" })]);
+    app.replaceChildren(el("article", { "class": "report" }, [
+      el("a", { "class": "mono", href: "/cti/", text: "← All reports" }), meta(r), el("h1", { text: r.title }),
+      el("div", {}, [el("span", { "class": "tlp", text: "TLP:CLEAR" })]), files, body
+    ]));
+    var src = safeUrl(r.report);
+    fetch(src).then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(function (md) { body.replaceChildren(markdown(md)); })
+      .catch(function () { body.replaceChildren(el("p", { "class": "note" }, ["The report could not be loaded. ", el("a", { href: src, text: "Open it on GitHub" })])); });
+  }
+
+  fetch(FEED, { cache: "no-cache" }).then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then(function (feed) {
+      feed.reports = feed.reports || [];
+      var id = new URLSearchParams(location.search).get("r");
+      if (id) showReport(feed, id); else showList(feed);
+    })
+    .catch(function () {
+      app.replaceChildren(intro(), el("p", { "class": "note" }, ["The report list could not be loaded right now. The reports are also on ", el("a", { href: "https://github.com/R0N1N9/cti", text: "GitHub" }), "."]));
+    });
+})();
+</script>
+</body>
+</html>

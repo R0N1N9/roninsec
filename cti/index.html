@@ -75,6 +75,8 @@ main { padding-block: 2.5rem 4rem; display: grid; gap: 1.75rem; grid-template-co
 .prose code { font-family: var(--f-mono); font-size: .86em; background: var(--paper-2); padding: .08em .3em; border-radius: 2px; overflow-wrap: anywhere; }
 .prose pre { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px; padding: .9rem 1rem; overflow-x: auto; font-family: var(--f-mono); font-size: .8rem; line-height: 1.5; }
 .prose pre code { background: none; padding: 0; overflow-wrap: normal; }
+.prose figure.evidence { margin: 1.2rem 0 .4rem; }
+.prose figure.evidence img { display: block; max-width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--rule); }
 .prose blockquote { margin: .8rem 0; padding: .6rem 1rem; border-left: 3px solid var(--red); background: var(--paper-2); }
 .tablewrap { overflow-x: auto; margin: .8rem 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: .9rem; }
@@ -98,6 +100,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
   "use strict";
   // The public finished-intel repo. feed.json lists every report with links to its files (docs/publishing.md there).
   var FEED = "https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json";
+  var IMG_ROOT = /^https:\/\/raw\.githubusercontent\.com\/R0N1N9\/cti\/[A-Za-z0-9._\/-]+\.png$/;
   var FILE_LABEL = { stix: "STIX 2.1", iocs_csv: "IOCs .csv", iocs_json: "IOCs .json", yara: "YARA" };
   var app = document.getElementById("app");
 
@@ -155,6 +158,12 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
         }
         table.appendChild(body); out.appendChild(el("div", { "class": "tablewrap" }, [table])); continue;
       }
+      // Evidence pictures the publisher drew: only files from the cti repository itself are shown.
+      var img = /^!\[([^\]]*)\]\((\S+)\)\s*$/.exec(line);
+      if (img) {
+        if (IMG_ROOT.test(img[2])) out.appendChild(el("figure", { "class": "evidence" }, [el("img", { src: img[2], alt: img[1], loading: "lazy", width: "1200" })]));
+        i++; continue;
+      }
       var li = /^(\s*)([-*]|\d+\.)\s+(.*)$/.exec(line);
       if (li) {
         var list = el(/\d/.test(li[2]) ? "ol" : "ul");
@@ -167,7 +176,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
         out.appendChild(el("blockquote", {}, [inline(q.join(" "), el("p"))])); continue;
       }
       var para = [];
-      while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|\s*\||\s*([-*]|\d+\.)\s|>)/.test(lines[i])) para.push(lines[i++]);
+      while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|\s*\||\s*([-*]|\d+\.)\s|>|!\[)/.test(lines[i])) para.push(lines[i++]);
       if (!para.length) para.push(lines[i++]);
       if (/^\*\*TLP:CLEAR\*\* · /.test(para[0])) continue;   // the page header already says this
       out.appendChild(inline(para.join(" "), el("p")));

@@ -35,7 +35,7 @@ Cyber security, OSINT, privacy and threat literacy.
 | Offering | What it is | Links |
 |---|---|---|
 | **Daisho Suite** 大小 | One security suite in three editions: **Katana** 刀 (desktop), **Wakizashi** 脇差 (web) and **Tantō** 短刀 (Android, formerly karambit) | [Open Wakizashi](https://r0n1n9.github.io/wakizashi/) · [Wakizashi on GitHub](https://github.com/R0N1N9/wakizashi) |
-| **Karambit** | Testing suite: mobile penetration testing, for systems you own or are authorized to test | In development |
+| [**Threat Intelligence**](https://roninsec.org/cti/) | Finished CTI reports, each confirmed by an analyst, with a STIX 2.1 bundle, indicators and low false-positive YARA rules. Published from [R0N1N9/cti](https://github.com/R0N1N9/cti) | [Read the reports](https://roninsec.org/cti/) · [GitHub](https://github.com/R0N1N9/cti) |
 | [**NetWatch**](https://github.com/R0N1N9/netwatch) | Experimental playground for advanced security features. A network and spatial-sensing console: hosts and intrusion alerts on your network, who your devices talk to, and Wi-Fi presence sensing | [GitHub](https://github.com/R0N1N9/netwatch) |
 
 ## The Ronin network

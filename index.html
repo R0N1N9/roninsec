@@ -743,7 +743,10 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
                 <li><span class="en">Tant&#333; <span class="jp" lang="ja">短刀</span></span><span class="ek">Android</span></li>
               </ul>
             </div>
-            <div class="proj is-private"><div class="post-cover proj-shot" aria-hidden="true"></div><span class="pn">Karambit</span><span class="pk">Testing suite</span><p>Mobile penetration testing, for systems you own or are authorized to test.</p><div class="acts"><span class="act muted">In development</span></div></div>
+            <div class="proj suite" id="cti"><div class="post-cover proj-shot" aria-hidden="true"></div><span class="pn">Threat Intelligence</span><span class="pk">CTI reports</span><p>Finished reports on threat activity with little or no public write-up, each confirmed by an analyst. Every report comes with a STIX 2.1 bundle, its indicators and, where one holds up, a low false-positive YARA rule.</p>
+              <ul class="editions" id="cti-latest" aria-label="Latest reports" hidden></ul>
+              <div class="acts"><a class="act primary" href="/cti/">Read the reports <span aria-hidden="true">&rarr;</span></a><a class="act" href="https://github.com/R0N1N9/cti" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+            </div>
             <div class="proj"><img class="proj-shot" src="images/projects/netwatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="NetWatch Sonar: a 3D red wireframe of a room with Wi-Fi nodes and a motion zone, beside a list of sensing nodes."><span class="pn">NetWatch</span><span class="pk">Experimental</span><p>An experimental playground for advanced security features: network watch, intrusion alerts and Wi-Fi motion sensing.</p><div class="acts"><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
           </div>
         </article>
@@ -1320,6 +1323,23 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
     try { localStorage.setItem('roninsec-mode', mode); } catch (e) {}
     apply(mode);
   });
+})();
+</script>
+<script>
+/* CTI card: the three newest reports, read from the public R0N1N9/cti feed. The card stands without them. */
+(function () {
+  var list = document.getElementById('cti-latest');
+  if (!list || !window.fetch) return;
+  fetch('https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (feed) {
+    var rows = ((feed && feed.reports) || []).filter(function (r) { return r.status === 'active'; }).slice(0, 3);
+    rows.forEach(function (r) {
+      var li = document.createElement('li'), name = document.createElement('span'), a = document.createElement('a'), id = document.createElement('span');
+      name.className = 'en'; id.className = 'ek'; id.textContent = r.id;
+      a.href = '/cti/?r=' + encodeURIComponent(r.id); a.textContent = r.title; a.style.textDecoration = 'none';
+      name.appendChild(a); li.appendChild(name); li.appendChild(id); list.appendChild(li);
+    });
+    if (rows.length) list.hidden = false;
+  }).catch(function () {});
 })();
 </script>
 </body>

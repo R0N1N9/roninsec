@@ -1193,7 +1193,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
   document.querySelector('.axis-track').addEventListener('mouseleave', () => marker.style.left = '50%');
 
   const chips = document.querySelectorAll('.chip');
-  const posts = document.querySelectorAll('.post');
+  let posts = document.querySelectorAll('.post');
   const morePosts = document.getElementById('more-posts');
   const FIRST = 7; let expanded = false, current = 'all';
   function filter(f) {
@@ -1212,6 +1212,27 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
   filter('all');
   chips.forEach(c => c.addEventListener('click', () => filter(c.dataset.filter)));
   try { const saved = localStorage.getItem('roninsec-filter'); if (saved) filter(saved); } catch (e) {}
+
+  /* CTI reports chosen as blog posts in Atari ("Approve + blog post") join the journal as Future entries.
+     They are read from the public R0N1N9/cti feed; nothing is committed here per post. */
+  if (window.fetch) fetch('https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json').then(r => r.ok ? r.json() : null).then(feed => {
+    const picks = ((feed && feed.reports) || []).filter(r => r.blog && r.status === 'active').slice(0, 3);
+    if (!picks.length) return;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const anchor = document.querySelector('#posts .post');
+    picks.reverse().forEach(r => {
+      const card = el('article', 'post future'); card.dataset.pillar = 'future';
+      const img = el('img', 'post-img'); img.src = 'images/projects/atari.jpg'; img.width = 1200; img.height = 750; img.loading = 'lazy'; img.decoding = 'async';
+      img.alt = 'Atari threat radar: findings plotted as nodes by novelty and confidence.';
+      const meta = el('div', 'meta'); meta.appendChild(el('b', '', 'Future · Threat intel')); meta.appendChild(el('span', '', r.id));
+      const link = el('a', 'sib', 'Read the report '); link.href = '/cti/?r=' + encodeURIComponent(r.id);
+      const arrow = el('i', '', '→'); arrow.setAttribute('aria-hidden', 'true'); link.appendChild(arrow);
+      card.append(img, meta, el('h3', '', r.title), el('p', '', r.summary), link);
+      anchor.after(card);
+    });
+    posts = document.querySelectorAll('.post');
+    filter(current);
+  }).catch(() => {});
 
 
   const topBar = document.querySelector('.top');

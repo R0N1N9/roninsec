@@ -193,9 +193,11 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
   function showList(feed) {
     document.title = "Threat intelligence · RoninSec";
     app.replaceChildren(intro());
-    if (!feed.reports.length) { app.appendChild(el("p", { "class": "note", text: "No reports published yet." })); return; }
+    // A withdrawn report leaves the list; its own address still opens it, marked Withdrawn.
+    var shown = feed.reports.filter(function (r) { return r.status !== "withdrawn"; });
+    if (!shown.length) { app.appendChild(el("p", { "class": "note", text: "No reports published yet." })); return; }
     var ul = el("ul", { "class": "list" });
-    feed.reports.forEach(function (r) {
+    shown.forEach(function (r) {
       ul.appendChild(el("li", {}, [el("a", { href: "?r=" + encodeURIComponent(r.id) }, [meta(r), el("h2", { text: r.title }), el("p", { text: r.summary })])]));
     });
     app.appendChild(ul);

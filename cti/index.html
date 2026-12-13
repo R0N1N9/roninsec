@@ -111,11 +111,12 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
 
   // Inline Markdown to DOM nodes: `code`, **bold** and [text](https link). Text only ever enters as text nodes.
   function inline(text, into) {
-    var re = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g, last = 0, m;
+    var re = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|\*([^*\s][^*]*)\*/g, last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) into.appendChild(document.createTextNode(text.slice(last, m.index)));
       if (m[1] !== undefined) into.appendChild(el("code", { text: m[1] }));
       else if (m[2] !== undefined) { var b = el("strong"); inline(m[2], b); into.appendChild(b); }
+      else if (m[5] !== undefined) { var em = el("em"); inline(m[5], em); into.appendChild(em); }
       else {
         var href = safeUrl(m[4]);
         if (href) { var a = el("a", { href: href, rel: "noopener noreferrer", target: "_blank" }); inline(m[3], a); into.appendChild(a); }
@@ -199,7 +200,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
     });
     app.appendChild(ul);
   }
-  function showReport(feed, id) {
+  function showReport(feed, id, asPost) {
     var r = feed.reports.filter(function (x) { return x.id.toLowerCase() === id.toLowerCase(); })[0];
     if (!r) { app.replaceChildren(el("p", { "class": "note" }, ["There is no report " + id + ". ", el("a", { href: "/cti/", text: "All reports" })])); return; }
     document.title = r.id + ": " + r.title + " · RoninSec";
@@ -209,12 +210,16 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
       if (href) files.appendChild(el("a", { "class": "btn", href: href, target: "_blank", rel: "noopener noreferrer", text: FILE_LABEL[k] || k }));
     });
     if (r.tweet) files.appendChild(el("a", { "class": "btn", href: "https://x.com/intent/post?text=" + encodeURIComponent(r.tweet), target: "_blank", rel: "noopener noreferrer", text: "Share on X" }));
-    var body = el("div", {}, [el("p", { "class": "note", text: "Loading report…" })]);
+    // A report approved "with a blog post" also has a shorter post, written from a fixed template. ?p=<id> shows it.
+    var post = asPost ? safeUrl(r.post || "") : "";
+    if (post) files.insertBefore(el("a", { "class": "btn", href: "?r=" + encodeURIComponent(r.id), text: "Full report" }), files.firstChild);
+    else if (safeUrl(r.post || "")) files.insertBefore(el("a", { "class": "btn", href: "?p=" + encodeURIComponent(r.id), text: "Blog post" }), files.firstChild);
+    var body = el("div", {}, [el("p", { "class": "note", text: post ? "Loading post…" : "Loading report…" })]);
     app.replaceChildren(el("article", { "class": "report" }, [
       el("a", { "class": "mono", href: "/cti/", text: "← All reports" }), meta(r), el("h1", { text: r.title }),
       el("div", {}, [el("span", { "class": "tlp", text: "TLP:CLEAR" })]), files, body
     ]));
-    var src = safeUrl(r.report);
+    var src = post || safeUrl(r.report);
     fetch(src).then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
       .then(function (md) { body.replaceChildren(markdown(md)); })
       .catch(function () { body.replaceChildren(el("p", { "class": "note" }, ["The report could not be loaded. ", el("a", { href: src, text: "Open it on GitHub" })])); });
@@ -223,8 +228,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
   fetch(FEED, { cache: "no-cache" }).then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
     .then(function (feed) {
       feed.reports = feed.reports || [];
-      var id = new URLSearchParams(location.search).get("r");
-      if (id) showReport(feed, id); else showList(feed);
+      var query = new URLSearchParams(location.search), id = query.get("r"), postId = query.get("p");
+      if (postId) showReport(feed, postId, true); else if (id) showReport(feed, id); else showList(feed);
     })
     .catch(function () {
       app.replaceChildren(intro(), el("p", { "class": "note" }, ["The report list could not be loaded right now. The reports are also on ", el("a", { href: "https://github.com/R0N1N9/cti", text: "GitHub" }), "."]));

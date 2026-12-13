@@ -227,6 +227,7 @@ section.joined > .wrap { padding-top: 0; }
 }
 .proj .pn { font-weight: 600; font-size: 1.08rem; min-width: 0; }
 .proj .pn .jp { font-family: var(--f-display); font-weight: 400; color: var(--c); margin-left: .25rem; }
+.proj .pn .pn-by { font-family: var(--f-mono); font-size: .66rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-left: .35rem; white-space: nowrap; }
 .proj .pk { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c); align-self: center; white-space: nowrap; }
 .proj p { grid-column: 1 / -1; color: var(--ink-2); font-size: .92rem; line-height: 1.5; }
 .proj .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding-top: .2rem; }
@@ -743,9 +744,8 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
                 <li><span class="en">Tant&#333; <span class="jp" lang="ja">短刀</span></span><span class="ek">Android</span></li>
               </ul>
             </div>
-            <div class="proj suite" id="cti"><img class="proj-shot" src="images/projects/atari.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Atari, the RoninSec threat radar: a chart that plots each finding as a node by novelty and confidence, with unreported activity in red on the right."><span class="pn">Threat Intelligence</span><span class="pk">CTI reports</span><p>Analyst-confirmed reports on unreported threat activity, with STIX, IOCs and YARA.</p>
-              <ul class="editions" aria-label="CTI tools built by RoninSec">
-                <li><span class="en">Atari <span class="jp" lang="ja">中り</span></span><span class="ek">Threat radar</span></li>
+            <div class="proj suite" id="cti"><img class="proj-shot" src="images/projects/atari.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Atari, the RoninSec threat radar: a chart that plots each finding as a node by novelty and confidence, with unreported activity in red on the right."><span class="pn">Atari <span class="jp" lang="ja">中り</span> <span class="pn-by">by RoninSec</span></span><span class="pk">Threat radar · CTI</span><p>In kyūdō, <i>atari</i> is the call when an arrow hits the target. Atari calls the true-positive hits: threat activity in public telemetry that nobody has written up yet, confirmed by an analyst and published with STIX, IOCs and YARA.</p>
+              <ul class="editions" aria-label="Tools that feed Atari, built by RoninSec">
                 <li><span class="en">Shikoro <span class="jp" lang="ja">錏</span></span><span class="ek">Malware analysis</span></li>
                 <li><span class="en">Kaginawa <span class="jp" lang="ja">鉤縄</span></span><span class="ek">Pivoting</span></li>
                 <li><span class="en">Kusa <span class="jp" lang="ja">草</span></span><span class="ek">Dark web</span></li>

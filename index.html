@@ -744,6 +744,15 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
               </ul>
             </div>
             <div class="proj suite" id="cti"><img class="proj-shot" src="images/projects/atari.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Atari, the RoninSec threat radar: counts of findings with no public write-up above a chart that plots each finding by novelty and confidence."><span class="pn">Threat Intelligence</span><span class="pk">CTI reports</span><p>Finished reports on threat activity with little or no public write-up, each confirmed by an analyst. Every report comes with a STIX 2.1 bundle, its indicators and, where one holds up, a low false-positive YARA rule.</p>
+              <ul class="editions" aria-label="CTI tools built by RoninSec">
+                <li><span class="en">Atari <span class="jp" lang="ja">中り</span></span><span class="ek">Threat radar</span></li>
+                <li><span class="en">Vivi</span><span class="ek">Malware analysis</span></li>
+                <li><span class="en">Kaginawa</span><span class="ek">Pivoting</span></li>
+                <li><span class="en">Blackwatch</span><span class="ek">Dark web</span></li>
+                <li><span class="en">Wana <span class="jp" lang="ja">罠</span></span><span class="ek">Honeynet</span></li>
+                <li><span class="en">NightLens</span><span class="ek">AI threats</span></li>
+                <li><span class="en">Arasaka</span><span class="ek">Forecasting</span></li>
+              </ul>
               <ul class="editions" id="cti-latest" aria-label="Latest reports" hidden></ul>
               <div class="acts"><a class="act primary" href="/cti/">Read the reports <span aria-hidden="true">&rarr;</span></a><a class="act" href="https://github.com/R0N1N9/cti" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
             </div>
@@ -1326,12 +1335,12 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
 })();
 </script>
 <script>
-/* CTI card: the three newest reports, read from the public R0N1N9/cti feed. The card stands without them. */
+/* CTI card: the two newest reports, read from the public R0N1N9/cti feed. The card stands without them. */
 (function () {
   var list = document.getElementById('cti-latest');
   if (!list || !window.fetch) return;
   fetch('https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (feed) {
-    var rows = ((feed && feed.reports) || []).filter(function (r) { return r.status === 'active'; }).slice(0, 3);
+    var rows = ((feed && feed.reports) || []).filter(function (r) { return r.status === 'active'; }).slice(0, 2);
     rows.forEach(function (r) {
       var li = document.createElement('li'), name = document.createElement('span'), a = document.createElement('a'), id = document.createElement('span');
       name.className = 'en'; id.className = 'ek'; id.textContent = r.id;

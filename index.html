@@ -347,6 +347,48 @@ a.act:hover { color: var(--c); border-color: var(--c); }
 .tools.one .proj .proj-shot { aspect-ratio: 21 / 8; }
 @media (max-width: 900px) { .tools.one .proj .proj-shot { aspect-ratio: 16 / 10; } }
 .proj.is-private .proj-shot { border-bottom-style: dashed; }
+/* Digital OPSEC: Bukiko full width, then Atari + published research, then Daisho + NetWatch */
+.tools.one { gap: var(--s2); }
+.tools.one > .tools.two { gap: var(--s0); }
+.proj.big { grid-template-rows: none; align-content: start; border-color: color-mix(in srgb, var(--c) 45%, var(--rule)); }
+.proj.big .proj-shot { aspect-ratio: 16 / 10; }
+.proj.big > .pn { font-size: 1.35rem; }
+.bk-lede { grid-column: 1 / -1; }
+.bk-tools { grid-column: 1 / -1; list-style: none; margin: .2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s0); }
+.bk-tools li { display: grid; gap: .1rem; padding: .45rem 0; border-top: 1px solid var(--rule); min-width: 0; }
+.bk-tools .en { font-weight: 500; }
+.bk-tools .jp { font-family: var(--f-display); font-weight: 400; color: var(--c); margin-left: .2rem; }
+.bk-tools .ek { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.bk-group { grid-column: 1 / -1; display: grid; gap: .5rem; padding-top: .7rem; margin-top: .2rem; border-top: 1px solid color-mix(in srgb, var(--c) 35%, var(--rule)); }
+.bk-gh { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem .8rem; }
+.bk-gh span { font-weight: 600; font-size: 1.02rem; }
+.bk-gh .jp { font-family: var(--f-display); font-weight: 400; color: var(--c); margin-left: .2rem; }
+.bk-gh i { font-style: normal; font-family: var(--f-mono); font-size: .64rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.bk-group .editions, .bk-group .layers, .bk-group .bk-tools { grid-column: auto; margin: 0; }
+.try { display: grid; gap: .15rem; padding: .7rem .85rem; border: 1px solid var(--c); border-radius: 3px; color: var(--c); text-decoration: none; font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; background: color-mix(in srgb, var(--c) 8%, transparent); }
+.try small { font-family: var(--f-body, inherit); font-size: .8rem; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.try:hover, .try:focus-visible { background: color-mix(in srgb, var(--c) 16%, transparent); }
+.bk-group .editions .en { white-space: nowrap; }
+.bk-group .editions .ek { text-align: right; min-width: 0; }
+.bk-note { color: var(--ink-2); font-size: .88rem !important; line-height: 1.45; margin: 0; }
+.proj.big .acts { padding-top: .5rem; }
+a.proj { color: inherit; text-decoration: none; transition: border-color .2s; }
+a.proj:hover, a.proj:focus-visible { border-color: var(--c); }
+a.proj:hover .act.primary { color: var(--ink); }
+.proj.atari-card .proj-shot { aspect-ratio: 16 / 9; }
+.proj.research { grid-template-rows: none; align-content: start; }
+.reports { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; }
+.reports li { border-top: 1px solid var(--rule); }
+.reports a { display: grid; gap: .2rem; padding: .65rem 0; color: inherit; text-decoration: none; }
+.reports a:hover b { color: var(--c); }
+.reports .rm { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
+.reports .rm .rid { color: var(--c); }
+.reports b { font-weight: 500; font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; }
+.reports .r-wait { padding: .65rem 0; color: var(--ink-2); font-size: .9rem; }
+.layers { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.layers li { font-size: .85rem; padding: .25rem .6rem; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+.layers li span { font-family: var(--f-display); color: var(--c); margin-right: .15rem; }
+.layers li i { font-style: normal; font-family: var(--f-mono); font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); margin-left: .2rem; }
 .sub-projects .sp-shot { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; border: 1px solid var(--rule); border-radius: 3px; margin-bottom: .35rem; background: var(--rule); }
 .sub-projects { display: grid; gap: .5rem; margin-top: .4rem; padding-top: .9rem; border-top: 1px dashed var(--rule); }
 .sub-projects > .mono { color: var(--ink-2); }
@@ -735,27 +777,67 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             </div>
             <p class="practices-line" aria-label="Practices"><span>Cyber security</span><span>OSINT</span><span>Privacy audits</span><span>Scam &amp; threat literacy</span></p>
           </div>
-          <div class="tools" aria-label="Digital OPSEC tools">
-            <div class="proj suite"><img class="proj-shot" src="images/projects/daisho.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Katana desktop app: a top bar with its four tools (CTI, Defense, Offense and Counterintel) above the Yumi workbench enriching a sample threat report."><span class="pn">Daisho Suite <span class="jp" lang="ja">大小</span></span><span class="pk">4 tools · 3 editions</span><p>One security suite with four tools: threat intel, defense, offense and personal OPSEC. It comes in three editions.</p>
-              <ul class="editions">
-                <li><span class="en">Katana <span class="jp" lang="ja">刀</span></span><span class="ek">Desktop</span></li>
-                <li><span class="en">Wakizashi <span class="jp" lang="ja">脇差</span></span><span class="ek">Web</span><a class="act primary" href="https://r0n1n9.github.io/wakizashi/" target="_blank" rel="noopener">Open <span aria-hidden="true">↗</span></a></li>
-                <li><span class="en">Tant&#333; <span class="jp" lang="ja">短刀</span></span><span class="ek">Android</span></li>
-              </ul>
+          <div class="tools one" aria-label="Digital OPSEC tools">
+            <div class="tools two cti-row" id="cti">
+              <a class="proj atari-card" href="/cti/"><img class="proj-shot" src="images/projects/atari-radar.jpg" width="1360" height="900" loading="lazy" decoding="async" alt="Atari radar with demo data: findings plotted by novelty and confidence, with activity that has no public write-up on the right and the selected finding's details beside it."><span class="pn">Threat intelligence by Atari <span class="jp" lang="ja">中り</span></span><span class="pk">CTI</span><p>Atari watches the feeds, scores what is new and researches what nobody has written up yet. An analyst confirms each hit before it is published.</p><span class="acts"><span class="act primary">View threat intelligence <span aria-hidden="true">&rarr;</span></span></span></a>
+              <div class="proj research" aria-labelledby="research-h">
+                <span class="pn" id="research-h">Published CTI research</span><span class="pk">TLP:CLEAR</span>
+                <p>Finished reports with a STIX 2.1 bundle, the indicators and, where one holds up, a low false-positive YARA rule.</p>
+                <ol class="reports" id="cti-latest" aria-live="polite"><li class="r-wait">Loading the latest reports&hellip;</li></ol>
+                <div class="acts"><a class="act primary" href="/cti/">All reports <span aria-hidden="true">&rarr;</span></a><a class="act" href="/cti/#subscribe">Subscribe: MISP feed</a><a class="act" href="https://github.com/R0N1N9/cti" target="_blank" rel="noopener">STIX on GitHub <span aria-hidden="true">↗</span></a></div>
+              </div>
             </div>
-            <div class="proj suite" id="cti"><img class="proj-shot" src="images/projects/atari.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Atari, the RoninSec threat radar: a chart that plots each finding as a node by novelty and confidence, with unreported activity in red on the right."><span class="pn">Threat Intelligence</span><span class="pk">CTI reports</span><p>Analyst-confirmed reports on unreported threat activity, with STIX, IOCs and YARA.</p>
-              <ul class="editions" aria-label="CTI tools built by RoninSec">
-                <li><span class="en">Atari <span class="jp" lang="ja">中り</span></span><span class="ek">Threat radar</span></li>
-                <li><span class="en">Shikoro <span class="jp" lang="ja">錏</span></span><span class="ek">Malware analysis</span></li>
-                <li><span class="en">Kaginawa <span class="jp" lang="ja">鉤縄</span></span><span class="ek">Pivoting</span></li>
-                <li><span class="en">Kusa <span class="jp" lang="ja">草</span></span><span class="ek">Dark web</span></li>
-                <li><span class="en">Wana <span class="jp" lang="ja">罠</span></span><span class="ek">Honeynet</span></li>
-                <li><span class="en">NightLens</span><span class="ek">AI threats</span></li>
-                <li><span class="en">Arasaka</span><span class="ek">Forecasting</span></li>
-              </ul>
-              <div class="acts"><a class="act primary" href="/cti/">View CTI research <span aria-hidden="true">&rarr;</span></a><a class="act" href="https://github.com/R0N1N9/cti" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+            <div class="tools two big-pair">
+              <div class="proj suite big bukiko" id="bukiko"><img class="proj-shot" src="images/projects/bukiko.jpg" width="1440" height="1135" loading="lazy" decoding="async" alt="Bukiko dashboard with sample data: Atari, Arasaka and the NightLens brief as hosted tools, then Yumi, Kusa, Shikoro, Kaginawa and NightLens running on this machine.">
+                <span class="pn">Bukiko <span class="jp" lang="ja">武器庫</span></span><span class="pk">The full armory</span>
+                <p class="bk-lede">The comprehensive threat intelligence and threat research suite. One script installs every tool on a laptop or a server, and one dashboard starts, updates and watches them all.</p>
+                <div class="bk-group">
+                  <p class="bk-gh"><span>Threat intel and research</span><i>Collection · analysis · hunting</i></p>
+                  <ul class="bk-tools" aria-label="Threat intelligence tools in Bukiko">
+                    <li><span class="en">Atari <span class="jp" lang="ja">中り</span></span><span class="ek">Hub: hits &amp; novel research</span></li>
+                    <li><span class="en">Kaginawa <span class="jp" lang="ja">鉤縄</span></span><span class="ek">Infrastructure pivoting</span></li>
+                    <li><span class="en">Shikoro <span class="jp" lang="ja">錏</span></span><span class="ek">Malware analysis</span></li>
+                    <li><span class="en">Kusa <span class="jp" lang="ja">草</span></span><span class="ek">Dark web &amp; Telegram</span></li>
+                    <li><span class="en">Wana <span class="jp" lang="ja">罠</span></span><span class="ek">Honeynet</span></li>
+                    <li><span class="en">Arasaka</span><span class="ek">Vendor watch &amp; forecasts</span></li>
+                    <li><span class="en">OpenCTI</span><span class="ek">Shared intel database</span></li>
+                    <li><span class="en">Detection lab</span><span class="ek">YARA &amp; Sigma tests</span></li>
+                  </ul>
+                </div>
+                <div class="bk-group">
+                  <p class="bk-gh"><span>Daish&#333; <span class="jp" lang="ja">大小</span>: everyday security</span><i>Runs locally · general cybersecurity</i></p>
+                  <ul class="layers" aria-label="Daisho layers">
+                    <li><span lang="ja">弓</span> Yumi <i>CTI</i></li><li><span lang="ja">鎧</span> Yoroi <i>Defense</i></li><li><span lang="ja">薙刀</span> Naginata <i>Offense</i></li><li><span lang="ja">煙玉</span> Kemuridama <i>OPSEC</i></li>
+                  </ul>
+                  <ul class="editions" aria-label="Daisho editions">
+                    <li><span class="en">Katana <span class="jp" lang="ja">刀</span></span><span class="ek">Desktop</span></li>
+                    <li><span class="en">Wakizashi <span class="jp" lang="ja">脇差</span></span><span class="ek">Web</span></li>
+                    <li><span class="en">Tant&#333; <span class="jp" lang="ja">短刀</span></span><span class="ek">Android</span></li>
+                  </ul>
+                  <a class="try" href="https://r0n1n9.github.io/wakizashi/" target="_blank" rel="noopener"><span>Try it in your browser <span aria-hidden="true">↗</span></span><small>Wakizashi runs entirely in the page; nothing is sent anywhere.</small></a>
+                </div>
+                <div class="acts"><a class="act primary" href="#cti">See the research it produces <span aria-hidden="true">&uarr;</span></a><span class="act muted">CTI tools: private builds</span></div>
+              </div>
+              <div class="proj suite big dojo" id="dojo"><img class="proj-shot" src="images/projects/netwatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="NetWatch Sonar: a 3D red wireframe of a room with Wi-Fi nodes and a motion zone, beside a list of sensing nodes.">
+                <span class="pn">D&#333;j&#333; <span class="jp" lang="ja">道場</span></span><span class="pk">Labs &amp; experiments</span>
+                <p class="bk-lede">AI intelligence, the future of security and experimental sensing. New ideas are trained here before they join a suite.</p>
+                <div class="bk-group">
+                  <p class="bk-gh"><span>AI security</span><i>In development</i></p>
+                  <ul class="editions">
+                    <li><span class="en">Sentinel Core</span><span class="ek">Resident AI sensor</span><a class="act" href="https://github.com/R0N1N9/sentinelcore" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+                    <li><span class="en">NightLens <span class="jp" lang="ja">夜</span></span><span class="ek">AI threat intel</span></li>
+                  </ul>
+                  <p class="bk-note">Sentinel Core watches what AI agents on a machine read and do, live. NightLens tracks threats aimed at AI models, agents and their tools.</p>
+                </div>
+                <div class="bk-group">
+                  <p class="bk-gh"><span>Experimental security</span><i>Proving ground</i></p>
+                  <ul class="editions">
+                    <li><span class="en">NetWatch</span><span class="ek">Network &amp; Wi-Fi lab</span><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+                  </ul>
+                  <p class="bk-note">A playground for advanced security features: network watch, intrusion alerts and Wi-Fi motion sensing, with an honest log of what has and has not been proven.</p>
+                </div>
+              </div>
             </div>
-            <div class="proj"><img class="proj-shot" src="images/projects/netwatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="NetWatch Sonar: a 3D red wireframe of a room with Wi-Fi nodes and a motion zone, beside a list of sensing nodes."><span class="pn">NetWatch</span><span class="pk">Experimental</span><p>An experimental playground for advanced security features: network watch, intrusion alerts and Wi-Fi motion sensing.</p><div class="acts"><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>
           </div>
         </article>
       </div>
@@ -1213,6 +1295,21 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
   chips.forEach(c => c.addEventListener('click', () => filter(c.dataset.filter)));
   // Only a filter that still has a chip: a stale saved value would hide every entry.
   try { const saved = localStorage.getItem('roninsec-filter'); if (saved && [...chips].some(c => c.dataset.filter === saved)) filter(saved); } catch (e) {}
+
+  /* Published CTI research on the home page: the three newest active reports from the public feed. */
+  const latest = document.getElementById('cti-latest');
+  const noFeed = () => { latest.replaceChildren(); const li = document.createElement('li'); li.className = 'r-wait'; li.textContent = 'The newest reports are on the research page.'; latest.appendChild(li); };
+  if (latest && window.fetch) fetch('https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json').then(r => r.ok ? r.json() : null).then(feed => {
+    const rows = ((feed && feed.reports) || []).filter(r => r.status === 'active').slice(0, 3);
+    if (!rows.length) return noFeed();
+    latest.replaceChildren(...rows.map(r => {
+      const li = document.createElement('li'), a = document.createElement('a'), m = document.createElement('span'), t = document.createElement('b');
+      a.href = '/cti/?r=' + encodeURIComponent(r.id); m.className = 'rm';
+      [[r.id, 'rid'], [r.type], [r.published]].forEach(([text, cls]) => { if (!text) return; const x = document.createElement('span'); if (cls) x.className = cls; x.textContent = text; m.appendChild(x); });
+      t.textContent = r.title || r.id;
+      a.append(m, t); li.appendChild(a); return li;
+    }));
+  }).catch(noFeed); else if (latest) noFeed();
 
   /* CTI reports chosen as blog posts in Atari ("Approve + blog post") join the journal as Future entries.
      They are read from the public R0N1N9/cti feed; nothing is committed here per post. */

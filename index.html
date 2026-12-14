@@ -1336,28 +1336,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
     }));
   }).catch(noFeed); else if (latest) noFeed();
 
-  /* CTI reports chosen as blog posts in Atari ("Approve + blog post") join the journal as Future entries.
-     They are read from the public R0N1N9/cti feed; nothing is committed here per post. */
-  if (window.fetch) fetch('https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json').then(r => r.ok ? r.json() : null).then(feed => {
-    const picks = ((feed && feed.reports) || []).filter(r => r.blog && r.status === 'active').slice(0, 3);
-    if (!picks.length) return;
-    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const list = document.getElementById('posts'), anchor = list && list.querySelector('.post');
-    if (!list) return;
-    picks.reverse().forEach(r => {
-      const card = el('article', 'post future'); card.dataset.pillar = 'future';
-      const img = el('img', 'post-img'); img.src = 'images/projects/atari.jpg'; img.width = 1200; img.height = 750; img.loading = 'lazy'; img.decoding = 'async';
-      img.alt = 'Atari threat radar: findings plotted as nodes by novelty and confidence.';
-      const meta = el('div', 'meta'); meta.appendChild(el('b', '', 'Future · Threat intel')); meta.appendChild(el('span', '', r.id));
-      // With a post written for it (feed "post"), the entry opens the post; the full report is one tap from there.
-      const link = el('a', 'sib', r.post ? 'Read the post ' : 'Read the report '); link.href = '/cti/?' + (r.post ? 'p=' : 'r=') + encodeURIComponent(r.id);
-      const arrow = el('i', '', '→'); arrow.setAttribute('aria-hidden', 'true'); link.appendChild(arrow);
-      card.append(img, meta, el('h3', '', r.title), el('p', '', r.summary), link);
-      if (anchor) anchor.after(card); else list.prepend(card);
-    });
-    posts = document.querySelectorAll('.post');
-    filter(current);
-  }).catch(() => {});
+  /* The journal is for general posts only; CTI research lives on /cti/ (no feed entries here). */
 
   const topBar = document.querySelector('.top');
   const setHdr = () => document.documentElement.style.setProperty('--hdr', topBar.getBoundingClientRect().bottom + 'px');

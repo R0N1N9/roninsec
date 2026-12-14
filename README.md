@@ -34,9 +34,9 @@ Cyber security, OSINT, privacy and threat literacy.
 
 | Offering | What it is | Links |
 |---|---|---|
-| **Daisho Suite** 大小 | One security suite with four tools (threat intel, defense, offense and personal OPSEC) in three editions: **Katana** 刀 (desktop), **Wakizashi** 脇差 (web) and **Tantō** 短刀 (Android, formerly karambit) | [Open Wakizashi](https://r0n1n9.github.io/wakizashi/) · [Wakizashi on GitHub](https://github.com/R0N1N9/wakizashi) |
-| [**Threat Intelligence**](https://roninsec.org/cti/) | Finished CTI reports, each confirmed by an analyst, with a STIX 2.1 bundle, indicators and low false-positive YARA rules. Published from [R0N1N9/cti](https://github.com/R0N1N9/cti). Built with my own CTI tools: Atari (threat radar), Shikoro (malware analysis), Kaginawa (pivoting), Kusa (dark web), Wana (honeynet), NightLens (AI threats) and Arasaka (forecasting) | [Read the reports](https://roninsec.org/cti/) · [GitHub](https://github.com/R0N1N9/cti) |
-| [**NetWatch**](https://github.com/R0N1N9/netwatch) | Experimental playground for advanced security features. A network and spatial-sensing console: hosts and intrusion alerts on your network, who your devices talk to, and Wi-Fi presence sensing | [GitHub](https://github.com/R0N1N9/netwatch) |
+| [**Threat intelligence by Atari**](https://roninsec.org/cti/) 中り | Finished CTI reports, each confirmed by an analyst, with a STIX 2.1 bundle, indicators and low false-positive YARA rules, also as a MISP feed. Published from [R0N1N9/cti](https://github.com/R0N1N9/cti) | [Read the reports](https://roninsec.org/cti/) · [GitHub](https://github.com/R0N1N9/cti) |
+| **Bukiko** 武器庫 | The comprehensive threat intelligence and threat research suite: one install and one dashboard for Atari (hub), Kaginawa (pivoting), Shikoro (malware analysis), Kusa (dark web and Telegram), Wana (honeynet), Arasaka (vendor watch), OpenCTI and a detection lab. It also carries the **Daishō** 大小 suite for everyday security (Yumi, Yoroi, Naginata, Kemuridama) in three editions: **Katana** 刀 (desktop), **Wakizashi** 脇差 (web) and **Tantō** 短刀 (Android) | [Try Wakizashi](https://r0n1n9.github.io/wakizashi/) · [Wakizashi on GitHub](https://github.com/R0N1N9/wakizashi) |
+| **Dōjō** 道場 | Labs and experiments: AI security ([Sentinel Core](https://github.com/R0N1N9/sentinelcore), NightLens) and [NetWatch](https://github.com/R0N1N9/netwatch), an experimental network and Wi-Fi sensing console | [Sentinel Core](https://github.com/R0N1N9/sentinelcore) · [NetWatch](https://github.com/R0N1N9/netwatch) |
 
 ## The Ronin network
 

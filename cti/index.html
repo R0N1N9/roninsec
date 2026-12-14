@@ -217,6 +217,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
     });
     app.appendChild(ul);
     app.appendChild(subscribe(feed));
+    // The home page links straight to the Subscribe box (/cti/#subscribe); it only exists after the feed loads.
+    if (location.hash === "#subscribe") { var box = document.getElementById("subscribe"); if (box) box.scrollIntoView(); }
   }
   // How other teams pull everything at once: the MISP feed and the combined STIX bundle.
   function subscribe(feed) {

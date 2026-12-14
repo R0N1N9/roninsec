@@ -233,7 +233,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
     var src = post || safeUrl(r.report);
     fetch(src).then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
       .then(function (md) { body.replaceChildren(markdown(md)); })
-      .catch(function () { body.replaceChildren(el("p", { "class": "note" }, ["The report could not be loaded. ", el("a", { href: src, text: "Open it on GitHub" })])); });
+      .catch(function () { body.replaceChildren(el("p", { "class": "note" }, ["The report could not be loaded. ", el("a", { href: src || "https://github.com/R0N1N9/cti", text: "Open it on GitHub" })])); });
   }
 
   fetch(FEED, { cache: "no-cache" }).then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })

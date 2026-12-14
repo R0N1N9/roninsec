@@ -62,6 +62,17 @@ Worlds built around the same three timelines. Everything runs in the browser.
 ![The Pillars & Projects section, starting with Inner Terrain and its sutori, monogatari and haiku cards](docs/screenshots/pillars.png)
 *Pillars & Projects: each timeline with its practices and its web, desktop and Android apps.*
 
+| | |
+| :---: | :---: |
+| <img src="docs/screenshots/digital-opsec.png" alt="The Digital OPSEC pillar: Atari, the published CTI research list, Bukiko and Dōjō"> | <img src="docs/screenshots/cti.png" alt="The /cti page: published reports and the MISP subscribe box"> |
+| Digital OPSEC: Atari, published CTI research, Bukiko and Dōjō | `/cti`: published reports and the MISP feed |
+| <img src="docs/screenshots/home-phone.png" width="260" alt="The home page on a phone"> | <img src="docs/screenshots/cti-phone.png" width="260" alt="The /cti page on a phone"> |
+| Home on a phone | `/cti` on a phone |
+
+The `/cti` pictures show a made-up demo feed (reports marked DEMO), not published findings.
+`python3 scripts/screenshots.py` makes every picture again from the current site (needs `pip install playwright pillow`
+and `playwright install chromium`); `--cti PATH` also copies the `/cti` ones into a checkout of the cti repo.
+
 ## Contact
 
 - Email: roninsec42@proton.me

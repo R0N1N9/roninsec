@@ -349,7 +349,7 @@ a.act:hover { color: var(--c); border-color: var(--c); }
 .tools.one .proj .proj-shot { aspect-ratio: 21 / 8; }
 @media (max-width: 900px) { .tools.one .proj .proj-shot { aspect-ratio: 16 / 10; } }
 .proj.is-private .proj-shot { border-bottom-style: dashed; }
-/* Cybersecurity: Bukiko full width, then Threat intelligence and Dojo side by side */
+/* Cybersecurity: Bukiko full width, then Threat research and Dojo side by side */
 .tools.one { gap: var(--s2); }
 .tools.one > .tools.two { gap: var(--s0); }
 .proj.big { grid-template-rows: none; align-content: start; border-color: color-mix(in srgb, var(--c) 45%, var(--rule)); }
@@ -795,7 +795,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
             <div class="pillar-intro">
               <p class="mono">03 · Future</p>
               <h3>Cybersecurity</h3>
-              <p class="pillar-lead"><b>Threat intelligence</b> on what nobody has reported yet, and the tools to hunt it down and defend against it.</p>
+              <p class="pillar-lead"><b>Threat intelligence</b> and threat research.</p>
             </div>
             <p class="practices-line" aria-label="Practices"><span>OSINT</span><span>Digital OPSEC</span><span>Privacy audits</span><span>Scam &amp; threat literacy</span></p>
           </div>
@@ -804,7 +804,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
               <div class="bk-shot"><img class="proj-shot" src="images/projects/bukiko.jpg" width="1440" height="1135" loading="lazy" decoding="async" alt="Bukiko dashboard with sample data: Atari, Arasaka and the NightLens brief as hosted tools, then Yumi, Kusa, Shikoro, Kaginawa and NightLens running on this machine."></div>
               <div class="bk-body">
                   <span class="pn">Bukiko <span class="jp" lang="ja">武器庫</span></span><span class="pk">The full armory</span>
-                  <p class="bk-lede">The comprehensive threat intelligence and threat research suite. One script installs every tool on a laptop or a server, and one dashboard starts, updates and watches them all.</p>
+                  <p class="bk-lede">Comprehensive threat intelligence suite. One script installs every tool on a laptop or a server, and one dashboard runs them all.</p>
                   <div class="bk-group">
                     <p class="bk-gh"><span>Threat intel and research</span><i>Collection · analysis · hunting</i></p>
                     <ul class="bk-tools" aria-label="Threat intelligence tools in Bukiko">
@@ -834,9 +834,9 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
                 </div>
             </div>
             <div class="tools two big-pair">
-              <div class="proj suite big cti-card" id="cti"><a class="shot-link" href="/cti/" aria-label="Open the threat intelligence reports"><img class="proj-shot" src="images/projects/atari-radar.jpg" width="1360" height="900" loading="lazy" decoding="async" alt="Atari radar with demo data: findings plotted by novelty and confidence, with activity that has no public write-up on the right and the selected finding's details beside it."></a>
-                <span class="pn">Threat intelligence <span class="jp" lang="ja">中り</span></span><span class="pk">By Atari</span>
-                <p class="bk-lede">Atari watches the feeds, scores what is new and researches what nobody has written up yet. An analyst confirms each hit before it is published, with a STIX 2.1 bundle, the indicators and, where one holds up, a low false-positive YARA rule.</p>
+              <div class="proj suite big cti-card" id="cti"><a class="shot-link" href="/cti/" aria-label="Open the threat research reports"><img class="proj-shot" src="images/projects/atari-radar.jpg" width="1360" height="900" loading="lazy" decoding="async" alt="Atari radar with demo data: findings plotted by novelty and confidence, with activity that has no public write-up on the right and the selected finding's details beside it."></a>
+                <span class="pn">Threat research <span class="jp" lang="ja">中り</span></span><span class="pk">By Atari</span>
+                <p class="bk-lede">Atari scores what's new and researches novel findings. An analyst confirms each one before it is published, with a STIX 2.1 bundle, the indicators and, where one holds up, a low false-positive YARA rule.</p>
                 <div class="bk-group">
                   <p class="bk-gh"><span>Published CTI research</span><i>TLP:CLEAR</i></p>
                   <ol class="reports" id="cti-latest" aria-live="polite"><li class="r-wait">Loading the latest reports&hellip;</li></ol>
@@ -845,7 +845,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
               </div>
               <div class="proj suite big dojo" id="dojo"><img class="proj-shot" src="images/projects/netwatch.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="NetWatch Sonar: a 3D red wireframe of a room with Wi-Fi nodes and a motion zone, beside a list of sensing nodes.">
                 <span class="pn">D&#333;j&#333; <span class="jp" lang="ja">道場</span></span><span class="pk">Labs &amp; experiments</span>
-                <p class="bk-lede">AI intelligence, the future of security and experimental sensing. New ideas are trained here before they join a suite.</p>
+                <p class="bk-lede">A cybersecurity testing ground for exploring emerging security domains.</p>
                 <div class="bk-group">
                   <p class="bk-gh"><span>AI security</span><i>In development</i></p>
                   <ul class="editions">
@@ -859,7 +859,7 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
                   <ul class="editions">
                     <li><span class="en">NetWatch</span><span class="ek">Network &amp; Wi-Fi lab</span><a class="act" href="https://github.com/R0N1N9/netwatch" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
                   </ul>
-                  <p class="bk-note">A playground for advanced security features: network watch, intrusion alerts and Wi-Fi motion sensing, with an honest log of what has and has not been proven.</p>
+                  <p class="bk-note">A playground for advanced security features: network watch, intrusion alerts and Wi-Fi motion sensing.</p>
                 </div>
               </div>
             </div>

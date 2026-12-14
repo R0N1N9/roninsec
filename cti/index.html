@@ -83,6 +83,10 @@ main { padding-block: 2.5rem 4rem; display: grid; gap: 1.75rem; grid-template-co
 .prose th { text-align: left; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 400; }
 .prose th, .prose td { padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .note { color: var(--ink-2); }
+.subscribe { display: grid; gap: .6rem; padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-2); }
+.subscribe h2 { font-size: 1.3rem; }
+.subscribe p { margin: 0; color: var(--ink-2); }
+.subscribe code { font-family: var(--f-mono); font-size: .82rem; overflow-wrap: anywhere; color: var(--ink); }
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--ink-2); font-size: .9rem; }
 </style>
 </head>
@@ -101,6 +105,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
   // The public finished-intel repo. feed.json lists every report with links to its files (docs/publishing.md there).
   var FEED = "https://raw.githubusercontent.com/R0N1N9/cti/main/feed.json";
   var IMG_ROOT = /^https:\/\/raw\.githubusercontent\.com\/R0N1N9\/cti\/[A-Za-z0-9._\/-]+\.png$/;
+  // The same reports as a MISP feed (misp/ in the cti repo): manifest.json, hashes.csv, one event per report.
+  var MISP_FEED = "https://raw.githubusercontent.com/R0N1N9/cti/main/misp";
   var FILE_LABEL = { stix: "STIX 2.1", iocs_csv: "IOCs .csv", iocs_json: "IOCs .json", yara: "YARA" };
   var app = document.getElementById("app");
 
@@ -210,6 +216,23 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--
       ul.appendChild(el("li", {}, [el("a", { href: "?r=" + encodeURIComponent(r.id) }, [meta(r), el("h2", { text: r.title }), el("p", { text: r.summary })])]));
     });
     app.appendChild(ul);
+    app.appendChild(subscribe(feed));
+  }
+  // How other teams pull everything at once: the MISP feed and the combined STIX bundle.
+  function subscribe(feed) {
+    var copy = el("button", { "class": "btn", type: "button", text: "Copy URL" });
+    copy.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(MISP_FEED).then(function () { copy.textContent = "Copied"; });
+    });
+    var links = el("div", { "class": "files" }, [copy,
+      el("a", { "class": "btn", href: MISP_FEED + "/manifest.json", target: "_blank", rel: "noopener noreferrer", text: "manifest.json" }),
+      safeUrl(feed.bundle || "") ? el("a", { "class": "btn", href: safeUrl(feed.bundle), target: "_blank", rel: "noopener noreferrer", text: "All reports, STIX 2.1" }) : null,
+      el("a", { "class": "btn", href: "https://github.com/R0N1N9/cti/blob/main/docs/publishing.md#misp-feed", target: "_blank", rel: "noopener noreferrer", text: "How it works" })]);
+    return el("section", { "class": "subscribe", id: "subscribe" }, [
+      el("h2", { text: "Subscribe" }),
+      el("p", { text: "Every active report as a MISP feed. In MISP: Sync Actions, Feeds, Add Feed, source format MISP Feed, with this URL. Withdrawn reports leave the feed." }),
+      el("code", { text: MISP_FEED }), links
+    ]);
   }
   function showReport(feed, id, asPost) {
     var r = feed.reports.filter(function (x) { return x.id.toLowerCase() === id.toLowerCase(); })[0];

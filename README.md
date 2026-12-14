@@ -29,8 +29,8 @@ Defense, rescue, readiness: self defense, situational awareness, search and resc
 | **Vigilance Suite** | Neighborhood situational-awareness console in three apps that join the same encrypted team: **Vigilance** (desktop), **Vigilante** (web and Field Agent phone app) and **Vigil** (Android) | [Open Vigilante](https://r0n1n9.github.io/vigilante/) |
 | [**ISRStudio**](https://github.com/R0N1N9/isrstudio) | Offline drone ISR tools in three sections: **SAR** (find people in drone photos, export for ground teams), **Survey** (site security assessment) and **Stakeout** (activity patterns from a fixed camera) | [GitHub](https://github.com/R0N1N9/isrstudio) |
 
-### Future · Digital OPSEC
-Cyber security, OSINT, privacy and threat literacy.
+### Future · Cybersecurity
+Threat intelligence first, with OSINT, digital OPSEC, privacy audits and threat literacy.
 
 | Offering | What it is | Links |
 |---|---|---|
@@ -55,7 +55,7 @@ Worlds built around the same three timelines. Everything runs in the browser.
 | Game | What it is | Links |
 |---|---|---|
 | [**Three Breaths**](https://github.com/R0N1N9/threebreaths) 三つの息 | Inner Terrain. A calm haiku game: sit beside Ren in a painted place, choose what to look at, and build a haiku line by line to generative koto and flute music | [Play](https://r0n1n9.github.io/threebreaths/) · [GitHub](https://github.com/R0N1N9/threebreaths) |
-| **NightWatch** | Digital OPSEC. An original near-future spec-ops IP: SENTINEL, the Batch Window and the human program that works inside it. Games: **Sniper Cell** (1v1 duel and co-op stealth), **NightWatch C2** (RTS), **NightLens** (AI-security watch floor), **Killhouse** (5v5 prototype) | [Play Sniper Cell](https://r0n1n9.github.io/snipercellnightwatch/) · [Play NightWatch C2](https://r0n1n9.github.io/nightwatchc2/) |
+| **NightWatch** | Cybersecurity. An original near-future spec-ops IP: SENTINEL, the Batch Window and the human program that works inside it. Games: **Sniper Cell** (1v1 duel and co-op stealth), **NightWatch C2** (RTS), **NightLens** (AI-security watch floor), **Killhouse** (5v5 prototype) | [Play Sniper Cell](https://r0n1n9.github.io/snipercellnightwatch/) · [Play NightWatch C2](https://r0n1n9.github.io/nightwatchc2/) |
 
 ## Screenshots
 
@@ -64,8 +64,8 @@ Worlds built around the same three timelines. Everything runs in the browser.
 
 | | |
 | :---: | :---: |
-| <img src="docs/screenshots/digital-opsec.png" alt="The Digital OPSEC pillar: Atari, the published CTI research list, Bukiko and Dōjō"> | <img src="docs/screenshots/cti.png" alt="The /cti page: published reports and the MISP subscribe box"> |
-| Digital OPSEC: Atari, published CTI research, Bukiko and Dōjō | `/cti`: published reports and the MISP feed |
+| <img src="docs/screenshots/digital-opsec.png" alt="The Cybersecurity pillar: Bukiko full width, then Threat intelligence with the published CTI research beside Dōjō"> | <img src="docs/screenshots/cti.png" alt="The /cti page: published reports and the MISP subscribe box"> |
+| Cybersecurity: Bukiko, then Threat intelligence and Dōjō | `/cti`: published reports and the MISP feed |
 | <img src="docs/screenshots/home-phone.png" width="260" alt="The home page on a phone"> | <img src="docs/screenshots/cti-phone.png" width="260" alt="The /cti page on a phone"> |
 | Home on a phone | `/cti` on a phone |
 

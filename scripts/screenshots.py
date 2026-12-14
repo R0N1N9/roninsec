@@ -5,7 +5,7 @@
     python3 scripts/screenshots.py [--cti PATH]
 
 Serves this folder on a free loopback port and photographs the home page, the Pillars &
-Projects section, the Digital OPSEC pillar and the /cti page at desktop and phone sizes. The /cti page shows a
+Projects section, the Cybersecurity pillar and the /cti page at desktop and phone sizes. The /cti page shows a
 made-up DEMO feed and report (answered in the browser instead of the real feed on
 raw.githubusercontent.com), so no published finding appears in a README. The Spotify
 embed is blocked. With --cti PATH the two /cti pictures are also copied into that

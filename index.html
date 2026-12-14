@@ -1211,7 +1211,8 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
   });
   filter('all');
   chips.forEach(c => c.addEventListener('click', () => filter(c.dataset.filter)));
-  try { const saved = localStorage.getItem('roninsec-filter'); if (saved) filter(saved); } catch (e) {}
+  // Only a filter that still has a chip: a stale saved value would hide every entry.
+  try { const saved = localStorage.getItem('roninsec-filter'); if (saved && [...chips].some(c => c.dataset.filter === saved)) filter(saved); } catch (e) {}
 
   /* CTI reports chosen as blog posts in Atari ("Approve + blog post") join the journal as Future entries.
      They are read from the public R0N1N9/cti feed; nothing is committed here per post. */
@@ -1219,7 +1220,8 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
     const picks = ((feed && feed.reports) || []).filter(r => r.blog && r.status === 'active').slice(0, 3);
     if (!picks.length) return;
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const anchor = document.querySelector('#posts .post');
+    const list = document.getElementById('posts'), anchor = list && list.querySelector('.post');
+    if (!list) return;
     picks.reverse().forEach(r => {
       const card = el('article', 'post future'); card.dataset.pillar = 'future';
       const img = el('img', 'post-img'); img.src = 'images/projects/atari.jpg'; img.width = 1200; img.height = 750; img.loading = 'lazy'; img.decoding = 'async';
@@ -1229,12 +1231,11 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
       const link = el('a', 'sib', r.post ? 'Read the post ' : 'Read the report '); link.href = '/cti/?' + (r.post ? 'p=' : 'r=') + encodeURIComponent(r.id);
       const arrow = el('i', '', '→'); arrow.setAttribute('aria-hidden', 'true'); link.appendChild(arrow);
       card.append(img, meta, el('h3', '', r.title), el('p', '', r.summary), link);
-      anchor.after(card);
+      if (anchor) anchor.after(card); else list.prepend(card);
     });
     posts = document.querySelectorAll('.post');
     filter(current);
   }).catch(() => {});
-
 
   const topBar = document.querySelector('.top');
   const setHdr = () => document.documentElement.style.setProperty('--hdr', topBar.getBoundingClientRect().bottom + 'px');

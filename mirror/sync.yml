@@ -1,15 +1,17 @@
 # Copy this file to .github/workflows/sync.yml in the PUBLIC repo R0N1N9/r0n1n9.github.io.
 #
-# It keeps https://r0n1n9.github.io/ as a permanent mirror of roninsec.org:
-# every 6 hours (and on demand) it checks out R0N1N9/roninsec, builds a copy
-# with no custom domain (scripts/build_mirror.py) and publishes it to Pages.
-# roninsec is public, so no token or secret is needed; GITHUB_TOKEN only
-# deploys to this repo's own Pages.
+# It keeps https://r0n1n9.github.io/ as a permanent mirror of roninsec.org, and
+# https://r0n1n9.github.io/roninrecon-mirror/ as one of roninrecon.com:
+# every 6 hours (and on demand) it checks out R0N1N9/roninsec and
+# R0N1N9/roninrecon, builds copies with no custom domain (each repo's own
+# mirror script) and publishes them to Pages. Both sources are public, so no
+# token or secret is needed; GITHUB_TOKEN only deploys to this repo's own Pages.
+# A Ronin Recon failure never blocks the roninsec.org copy.
 #
 # If this repo sees no activity for 60 days, GitHub pauses the schedule. The
 # last published copy stays online; Actions > Mirror roninsec.org > Enable
 # workflow turns the schedule back on.
-name: Mirror roninsec.org
+name: Mirror roninsec.org and roninrecon.com
 
 on:
   schedule:
@@ -37,9 +39,26 @@ jobs:
           path: src
       - name: Build the mirror
         run: python3 src/scripts/build_mirror.py site --src src --base "https://${{ github.repository_owner }}.github.io/"
+      - name: Check out Ronin Recon source
+        id: rr
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: R0N1N9/roninrecon
+          ref: main
+          path: rr
+      - name: Build the Ronin Recon mirror
+        if: steps.rr.outcome == 'success'
+        continue-on-error: true
+        run: bash rr/scripts/build-mirror.sh site/roninrecon-mirror "https://${{ github.repository_owner }}.github.io/roninrecon-mirror/"
       - name: Show what was published
         run: |
           echo "roninsec commit: $(git -C src rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f site/roninrecon-mirror/index.html ]; then
+            echo "roninrecon commit: $(git -C rr rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "roninrecon: not built (see the step above)" >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "$(find site -type f | wc -l) files" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

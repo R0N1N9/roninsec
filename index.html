@@ -507,6 +507,11 @@ footer h2 .accent { color: var(--red); }
 footer h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: .4rem; }
 footer p { color: var(--ink-2); }
 footer .mono { color: var(--ink-2); }
+footer .foot-end { display: grid; gap: .3rem; justify-items: end; }
+footer .mirror-note { font-size: .8rem; margin: 0; }
+footer .mirror-note a { color: inherit; border-bottom: 1px solid var(--rule); text-decoration: none; }
+footer .mirror-note a:hover { color: var(--red); border-color: var(--red); }
+@media (max-width: 640px) { footer .foot-end { justify-items: start; } }
 .contact { list-style: none; margin: var(--s0) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .contact .icon {
   display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 .9rem 0 .75rem; border-radius: 3px;
@@ -1275,7 +1280,10 @@ html.intro #intro { display: grid; place-items: center; position: fixed; inset: 
         <li><a href="https://r0n1n9.github.io/roninrxisk/">RoninRxISK</a></li>
       </ul>
     </div>
-    <p class="mono">© 2026 RoninSec</p>
+    <div class="foot-end">
+      <p class="mono">© 2026 RoninSec</p>
+      <!--mirror-note--><p class="mono mirror-note">Permanent address: <a href="https://r0n1n9.github.io/">r0n1n9.github.io</a></p><!--/mirror-note-->
+    </div>
   </div>
 </footer>
 

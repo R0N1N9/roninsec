@@ -89,6 +89,8 @@ and `playwright install chromium`); `--cti PATH` also copies the `/cti` ones int
 | `images/` | Site photos, with location and camera metadata removed |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is, with no build step |
 | `docs/` | README assets: the logo (the site's favicon as an SVG file) and screenshots |
+| `scripts/build_mirror.py` | Builds the permanent github.io mirror (see below) |
+| `mirror/sync.yml` | The workflow that runs in the mirror repo |
 
 ## Previewing locally
 
@@ -97,3 +99,22 @@ No build step. Serve the folder and open http://localhost:8000:
 ```bash
 python3 -m http.server 8000
 ```
+
+## Permanent mirror
+
+The site is also published at **https://r0n1n9.github.io/**, a second GitHub Pages site with no custom domain. If the roninsec.org domain ever lapses, that address keeps working for as long as the GitHub account exists. The footer links to it as the permanent address.
+
+How it works: the public repo `R0N1N9/r0n1n9.github.io` holds one workflow, a copy of [`mirror/sync.yml`](mirror/sync.yml). Every 6 hours, and when run by hand, it checks out this repo, runs `scripts/build_mirror.py` and deploys the result to its Pages. The build leaves out `CNAME`, the README, `docs/` and `scripts/`, points `https://roninsec.org/` links (canonical, share card) at the mirror, and swaps the footer's permanent-address line for one that links back to roninsec.org. This repo is public, so no token or secret is involved.
+
+Try a build locally:
+
+```bash
+python3 scripts/build_mirror.py /tmp/mirror            # base https://r0n1n9.github.io/
+cd /tmp/mirror && python3 -m http.server 8001
+```
+
+Things to know:
+
+- **Never give `r0n1n9.github.io` a custom domain.** A custom domain on the user site would redirect it and every `r0n1n9.github.io/<project>/` site to that domain, which defeats the point.
+- If the mirror repo has no activity for 60 days, GitHub pauses scheduled workflows. The last published copy stays online. To resume, open Actions, then *Mirror roninsec.org*, then *Enable workflow*.
+- Changes reach the mirror within 6 hours. To push one at once, run the workflow by hand (Actions, *Mirror roninsec.org*, *Run workflow*).

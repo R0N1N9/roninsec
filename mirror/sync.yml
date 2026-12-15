@@ -1,0 +1,57 @@
+# Copy this file to .github/workflows/sync.yml in the PUBLIC repo R0N1N9/r0n1n9.github.io.
+#
+# It keeps https://r0n1n9.github.io/ as a permanent mirror of roninsec.org:
+# every 6 hours (and on demand) it checks out R0N1N9/roninsec, builds a copy
+# with no custom domain (scripts/build_mirror.py) and publishes it to Pages.
+# roninsec is public, so no token or secret is needed; GITHUB_TOKEN only
+# deploys to this repo's own Pages.
+#
+# If this repo sees no activity for 60 days, GitHub pauses the schedule. The
+# last published copy stays online; Actions > Mirror roninsec.org > Enable
+# workflow turns the schedule back on.
+name: Mirror roninsec.org
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out roninsec.org source
+        uses: actions/checkout@v4
+        with:
+          repository: R0N1N9/roninsec
+          ref: master
+          path: src
+      - name: Build the mirror
+        run: python3 src/scripts/build_mirror.py site --src src --base "https://${{ github.repository_owner }}.github.io/"
+      - name: Show what was published
+        run: |
+          echo "roninsec commit: $(git -C src rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "$(find site -type f | wc -l) files" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

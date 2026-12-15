@@ -104,7 +104,7 @@ python3 -m http.server 8000
 
 The site is also published at **https://r0n1n9.github.io/**, a second GitHub Pages site with no custom domain. If the roninsec.org domain ever lapses, that address keeps working for as long as the GitHub account exists. The footer links to it as the permanent address.
 
-How it works: the public repo `R0N1N9/r0n1n9.github.io` holds one workflow, a copy of [`mirror/sync.yml`](mirror/sync.yml). Every 6 hours, and when run by hand, it checks out this repo, runs `scripts/build_mirror.py` and deploys the result to its Pages. The build leaves out `CNAME`, the README, `docs/` and `scripts/`, points `https://roninsec.org/` links (canonical, share card) at the mirror, and swaps the footer's permanent-address line for one that links back to roninsec.org. This repo is public, so no token or secret is involved.
+How it works: the public repo `R0N1N9/r0n1n9.github.io` holds one workflow, a copy of [`mirror/sync.yml`](mirror/sync.yml). Every 6 hours, and when run by hand, it checks out this repo, runs `scripts/build_mirror.py` and deploys the result to its Pages. The build leaves out `CNAME`, the README, `docs/` and `scripts/`, points `https://roninsec.org/` links (canonical, share card) at the mirror, and swaps the footer's permanent-address line for one that links back to roninsec.org. This repo is public, so no token or secret is involved. The same workflow also checks out the public `R0N1N9/roninrecon` and publishes its copy at https://r0n1n9.github.io/roninrecon-mirror/ (built by that repo's `scripts/build-mirror.sh`); a Ronin Recon failure never blocks the roninsec.org copy.
 
 Try a build locally:
 
@@ -116,5 +116,5 @@ cd /tmp/mirror && python3 -m http.server 8001
 Things to know:
 
 - **Never give `r0n1n9.github.io` a custom domain.** A custom domain on the user site would redirect it and every `r0n1n9.github.io/<project>/` site to that domain, which defeats the point.
-- If the mirror repo has no activity for 60 days, GitHub pauses scheduled workflows. The last published copy stays online. To resume, open Actions, then *Mirror roninsec.org*, then *Enable workflow*.
-- Changes reach the mirror within 6 hours. To push one at once, run the workflow by hand (Actions, *Mirror roninsec.org*, *Run workflow*).
+- If the mirror repo has no activity for 60 days, GitHub pauses scheduled workflows. The last published copy stays online. To resume, open Actions, then *Mirror roninsec.org and roninrecon.com*, then *Enable workflow*.
+- Changes reach the mirror within 6 hours. To push one at once, run the workflow by hand (Actions, *Mirror roninsec.org and roninrecon.com*, *Run workflow*).

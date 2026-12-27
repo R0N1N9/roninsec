@@ -1,0 +1,10 @@
+# Files in this repo that are not part of the website (same syntax as .gitignore).
+# Cloudflare only; scripts/build_mirror.py has its own list, SKIP_TOP.
+.*
+/CNAME
+/README.md
+/docs
+/mirror
+/scripts
+/wrangler.jsonc
+node_modules

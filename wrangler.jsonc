@@ -1,0 +1,10 @@
+// Cloudflare Workers static hosting for roninsec.org. No build step: the site
+// is served straight from this folder, minus what .assetsignore lists.
+{
+  "name": "roninsec",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": {
+    "directory": "."
+  }
+}

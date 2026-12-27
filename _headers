@@ -1,0 +1,4 @@
+# Cloudflare only. Keep the *.workers.dev copy out of search results, so it
+# doesn't compete with roninsec.org.
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

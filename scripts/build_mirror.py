@@ -11,7 +11,8 @@ mirror/sync.yml, which checks out this repo and runs this script:
     python3 scripts/build_mirror.py OUT_DIR --base https://r0n1n9.github.io/
 
 What it does to the copy (the source tree is never changed):
-  * leaves out CNAME, the git and CI folders, the README, docs/ and scripts/
+  * leaves out CNAME, the git and CI folders, the README, docs/, scripts/ and
+    the Cloudflare config
   * rewrites https://roninsec.org/ links to the mirror's base URL, so the
     canonical link, share card and image URLs point at the mirror
   * when the base has a path (a project site such as /roninsec-mirror/),
@@ -30,7 +31,8 @@ import sys
 from urllib.parse import urlparse
 
 DOMAIN = "roninsec.org"
-SKIP_TOP = {".git", ".github", "CNAME", "README.md", "docs", "scripts", "mirror", "_mirror"}
+SKIP_TOP = {".git", ".github", "CNAME", "README.md", "docs", "scripts", "mirror", "_mirror",
+            "wrangler.jsonc", ".assetsignore", "_headers", ".wrangler"}
 TEXT_EXT = {".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest", ".svg"}
 NOTE_RE = re.compile(r"<!--mirror-note-->.*?<!--/mirror-note-->", re.S)
 
